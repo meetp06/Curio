@@ -20,6 +20,14 @@ def test_standing_is_first_climber_below_threshold():
     assert standing.value is None
 
 
+def test_standing_is_first_climber_below_threshold_at_nineteen():
+    # 19 prior runs, one short of PERCENTILE_MIN_RUNS -> still first_climber
+    store = FakeRunStore([3] * 19)
+    standing = standing_for("DCF modeling", depth=12, store=store)
+    assert standing.kind == "first_climber"
+    assert standing.value is None
+
+
 def test_standing_is_percentile_at_threshold():
     # 20 prior runs, all shallower than 12 -> beat 100%
     store = FakeRunStore([3] * 20)

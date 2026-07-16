@@ -51,3 +51,35 @@ def test_rung_rejects_duplicate_options():
             correct_index=0,
             explanation="e",
         )
+
+
+def test_ladder_spec_rejects_indices_out_of_order():
+    with pytest.raises(ValidationError):
+        LadderSpec(
+            topic="test",
+            tiers=[Tier(index=1, focus="tier 1"), Tier(index=3, focus="tier 3"), Tier(index=2, focus="tier 2")],
+        )
+
+
+def test_ladder_spec_rejects_indices_with_gap():
+    with pytest.raises(ValidationError):
+        LadderSpec(
+            topic="test",
+            tiers=[Tier(index=1, focus="tier 1"), Tier(index=2, focus="tier 2"), Tier(index=4, focus="tier 4")],
+        )
+
+
+def test_ladder_spec_rejects_duplicate_indices():
+    with pytest.raises(ValidationError):
+        LadderSpec(
+            topic="test",
+            tiers=[Tier(index=1, focus="tier 1"), Tier(index=2, focus="tier 2"), Tier(index=2, focus="tier 2 again")],
+        )
+
+
+def test_ladder_spec_rejects_indices_not_starting_at_one():
+    with pytest.raises(ValidationError):
+        LadderSpec(
+            topic="test",
+            tiers=[Tier(index=0, focus="tier 0"), Tier(index=1, focus="tier 1"), Tier(index=2, focus="tier 2")],
+        )

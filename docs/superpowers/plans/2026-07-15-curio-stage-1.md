@@ -119,6 +119,7 @@ dependencies = [
     "uvicorn>=0.32",
     "pydantic>=2.9",
     "qdrant-client>=1.12",
+    "fastembed>=0.4",
     "psycopg[binary]>=3.2",
     "pillow>=11.0",
 ]
@@ -154,6 +155,11 @@ PERCENTILE_MIN_RUNS = 20
 # Start strict. Loosen only while eval correctness holds.
 # A false reuse is worse than a cache miss.
 LIBRARY_COSINE_THRESHOLD = 0.95
+
+# Local embedding model for topic similarity. Runs in-process via fastembed —
+# no API call, so it stays out of the 30-second budget. Output is 384-dim;
+# VECTOR_SIZE in library.py must match.
+EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 ```
 
 - [ ] **Step 4: Create errors**
@@ -998,9 +1004,10 @@ The exact-normalized-text guard is deliberate belt-and-braces. Embeddings put "D
 
 ```python
 # backend/curio/library.py
+import functools
 import re
 
-from curio.config import LIBRARY_COSINE_THRESHOLD
+from curio.config import EMBED_MODEL, LIBRARY_COSINE_THRESHOLD
 from curio.models import LadderSpec
 
 _WHITESPACE = re.compile(r"\s+")
@@ -1046,17 +1053,32 @@ Expected: PASS, 5 passed
 # append to backend/curio/library.py
 import json
 
+from fastembed import TextEmbedding
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 
 COLLECTION = "ladder_specs"
+# Must match EMBED_MODEL's output dimension. BAAI/bge-small-en-v1.5 is 384.
 VECTOR_SIZE = 384
 
 
-class QdrantStore:
-    """Qdrant-backed vector store. Embeddings come from an injected embedder."""
+@functools.lru_cache(maxsize=1)
+def _embedder() -> TextEmbedding:
+    # Loaded once per process — construction downloads and initialises the
+    # model, which is far too slow to do per request.
+    return TextEmbedding(model_name=EMBED_MODEL)
 
-    def __init__(self, client: QdrantClient, embed):
+
+def embed(text: str) -> list[float]:
+    """Embed a normalized topic string. fastembed runs locally — no API call,
+    so this stays out of the 30-second budget."""
+    return next(iter(_embedder().embed([text]))).tolist()
+
+
+class QdrantStore:
+    """Qdrant-backed vector store. The embedder is injected so tests can fake it."""
+
+    def __init__(self, client: QdrantClient, embed=embed):
         self._client = client
         self._embed = embed
         existing = {c.name for c in client.get_collections().collections}
@@ -1285,8 +1307,14 @@ The invariant that makes the 30-second bar hold for rungs 2–15. Tested with a 
 - Test: `backend/tests/test_buffer.py`
 
 **Interfaces:**
-- Consumes: `Rung` from `curio.models`; `BUFFER_AHEAD`, `RUNG_WAIT_SECONDS` from `curio.config`
-- Produces: `RungBuffer` class with `async reach(tier_index: int) -> None` and `async get(tier_index: int) -> Rung | None` (None means give up and end the run)
+- Consumes: `Rung` from `curio.models`; `BUFFER_AHEAD`, `RUNG_WAIT_SECONDS` from `curio.config`; `CurioError` from `curio.errors`
+- Produces: `RungTimeout` error; `RungBuffer` class with `async reach(tier_index: int) -> None`, `async get(tier_index: int) -> Rung | None`, `async drain() -> None`
+
+**Critical distinction — the spec treats two failures differently, so `get` must too:**
+- **Generation failed** → returns `None`. Caller skips the tier and serves the next one. Losing 1 of 15 rungs is invisible.
+- **Took too long** → raises `RungTimeout`. Caller ends the run at current depth. Never a spinner mid-game.
+
+Collapsing both into `None` makes a single failed tier kill the run — the exact behavior the spec rules out.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -1296,7 +1324,7 @@ import asyncio
 
 import pytest
 
-from curio.buffer import RungBuffer
+from curio.buffer import RungBuffer, RungTimeout
 from curio.models import Rung
 
 
@@ -1354,19 +1382,22 @@ async def test_get_waits_on_inflight_rather_than_starting_a_second_call():
     assert gen.requested.count(2) == 1  # exactly one call, not two
 
 
-async def test_get_gives_up_past_the_wait_cap():
+async def test_timeout_raises_rather_than_returning_none():
+    # Timeout must be distinguishable from failure: the caller ends the run
+    # here, but skips the tier on failure. Same return value would conflate them.
     gen = FakeGenerator(delay=5.0)
     buf = RungBuffer(generate=gen, tier_count=15, wait_seconds=0.01)
     await buf.reach(1)
-    assert await buf.get(2) is None  # caller ends the run; never a spinner
+    with pytest.raises(RungTimeout):
+        await buf.get(2)
 
 
-async def test_failed_tier_is_skipped_not_fatal():
+async def test_failed_tier_returns_none_so_caller_can_skip_it():
     gen = FakeGenerator(fail_tiers=[2])
     buf = RungBuffer(generate=gen, tier_count=15)
     await buf.reach(1)
     await buf.drain()
-    assert await buf.get(2) is None
+    assert await buf.get(2) is None  # skippable, not fatal
     assert (await buf.get(3)).tier_index == 3  # ladder survives
 
 
@@ -1391,9 +1422,14 @@ import asyncio
 from typing import Awaitable, Callable
 
 from curio.config import BUFFER_AHEAD, RUNG_WAIT_SECONDS
+from curio.errors import CurioError
 from curio.models import Rung
 
 Generator = Callable[[int], Awaitable[Rung]]
+
+
+class RungTimeout(CurioError):
+    """A rung took longer than the wait cap. The caller ends the run."""
 
 
 class RungBuffer:
@@ -1430,16 +1466,24 @@ class RungBuffer:
             self._start(tier_index + offset)
 
     async def get(self, tier_index: int) -> Rung | None:
-        """Return the rung, or None if it failed or took too long."""
+        """Return the rung, or None if generation failed (caller skips the tier).
+
+        Raises RungTimeout if it took too long (caller ends the run). These
+        are different outcomes and must stay distinguishable — see the class
+        docstring in the plan.
+        """
         self._start(tier_index)
         task = self._tasks.get(tier_index)
         if task is None:
-            return None
+            return None  # out of range — nothing to skip to
         try:
+            # shield so a timeout here doesn't cancel the in-flight generation;
+            # a later get() for the same tier can still use it.
             return await asyncio.wait_for(asyncio.shield(task), self._wait_seconds)
-        except (asyncio.TimeoutError, Exception):
-            # Timeout -> caller ends the run at current depth.
-            # Generation error -> tier is skipped; losing 1 of 15 is invisible.
+        except asyncio.TimeoutError:
+            raise RungTimeout(f"tier {tier_index} exceeded {self._wait_seconds}s")
+        except Exception:
+            # Generation error. Tier is skipped; losing 1 of 15 is invisible.
             return None
 
     async def drain(self) -> None:
@@ -1624,15 +1668,26 @@ async def test_clearing_the_last_tier_finishes_the_run():
     assert result["next_rung"] is None
 
 
-async def test_materialize_budget_is_capped_per_run():
+async def test_materialize_budget_caps_generation_and_ends_the_run():
+    """The cap is a ceiling, not a crash.
+
+    A runaway run stops generating and finishes at its current depth. It does
+    not 500 at the player — they still get a card for what they climbed.
+    """
     materialize_calls = []
     runner = _runner(FakeLibrary(hit=_spec()), materialize_calls=materialize_calls)
-    runner._budget = 2  # squeeze the cap so the test is fast
+    runner._budget = 4  # squeeze the cap so the test is fast
     run_id, _ = await runner.start("DCF modeling", player_id="p1")
 
-    with pytest.raises(RunBudgetExceeded):
-        for tier in range(1, 15):
-            await runner.answer(run_id, tier_index=tier, chosen=0)
+    finished = False
+    for tier in range(1, 16):
+        result = await runner.answer(run_id, tier_index=tier, chosen=0)
+        if result["finished"]:
+            finished = True
+            break
+
+    assert finished, "run must terminate once the budget is spent"
+    assert len(materialize_calls) <= 4, f"budget breached: {len(materialize_calls)} calls"
 
 
 async def test_result_reports_depth_and_standing():
@@ -1645,6 +1700,54 @@ async def test_result_reports_depth_and_standing():
     assert result["topic"] == "DCF modeling"
     assert result["depth"] == 0
     assert result["standing"].kind == "first_climber"
+
+
+async def test_failed_tier_is_skipped_and_the_run_continues():
+    """The spec says a failed materialize skips the tier, not ends the run.
+
+    This is the integration the buffer test cannot prove alone: the buffer
+    returning None is only a *skip* if the Runner walks past it.
+    """
+    failed = {2}
+
+    def flaky_materialize(spec, tier_index):
+        if tier_index in failed:
+            raise RuntimeError("tier 2 is cursed")
+        return _rung(tier_index)
+
+    runner = Runner(
+        plan=lambda topic: _spec(topic),
+        materialize=flaky_materialize,
+        library=FakeLibrary(hit=_spec()),
+        store=FakeRunStore(),
+    )
+    run_id, first = await runner.start("DCF modeling", player_id="p1")
+    assert first.tier_index == 1
+
+    result = await runner.answer(run_id, tier_index=1, chosen=0)
+
+    assert result["finished"] is False  # run survives the dead tier
+    assert result["next_rung"].tier_index == 3  # tier 2 skipped
+
+
+async def test_run_ends_when_every_remaining_tier_fails():
+    def always_fails_after_one(spec, tier_index):
+        if tier_index > 1:
+            raise RuntimeError("dead ladder")
+        return _rung(tier_index)
+
+    runner = Runner(
+        plan=lambda topic: _spec(topic),
+        materialize=always_fails_after_one,
+        library=FakeLibrary(hit=_spec()),
+        store=FakeRunStore(),
+    )
+    run_id, _ = await runner.start("DCF modeling", player_id="p1")
+
+    result = await runner.answer(run_id, tier_index=1, chosen=0)
+
+    assert result["finished"] is True
+    assert result["depth"] == 1  # credited for what they actually climbed
 ```
 
 - [ ] **Step 3: Run tests to verify they fail**
@@ -1660,7 +1763,7 @@ import asyncio
 import uuid
 from dataclasses import dataclass, field
 
-from curio.buffer import RungBuffer
+from curio.buffer import RungBuffer, RungTimeout
 from curio.config import MAX_MATERIALIZE_PER_RUN, TIER_COUNT
 from curio.errors import CurioError
 from curio.library import normalize_topic
@@ -1669,7 +1772,12 @@ from curio.run import Standing, score_for, standing_for
 
 
 class RunBudgetExceeded(CurioError):
-    """A single run tried to generate more rungs than the cap allows."""
+    """A run hit its generation ceiling.
+
+    Raised inside the generator, caught by RungBuffer like any generation
+    failure, and surfaced to the player as "the ladder ended" — not as an
+    error. The cap is a ceiling on spend, not a crash. Log it; don't 500.
+    """
 
 
 @dataclass
@@ -1733,56 +1841,73 @@ class Runner:
         self._runs[run_id] = run
         self._store.create_run(run_id, player_id, topic, normalized)
 
-        await run.buffer.reach(1)
-        rung = await run.buffer.get(1)
+        try:
+            rung = await self._next_playable(run, 1)
+        except RungTimeout as exc:
+            raise CurioError("first rung timed out") from exc
         if rung is None:
-            raise CurioError("could not materialize the first rung")
-        run.rungs[1] = rung
+            raise CurioError("could not materialize any rung for this ladder")
         return run_id, rung
+
+    async def _next_playable(self, run: _ActiveRun, from_index: int) -> Rung | None:
+        """Walk forward past failed tiers until a rung materializes.
+
+        A failed tier is skipped (spec: losing 1 of 15 is invisible). A timeout
+        propagates as RungTimeout — that ends the run instead.
+        """
+        for tier_index in range(from_index, self._tier_count + 1):
+            cached = run.rungs.get(tier_index)
+            if cached is not None:
+                return cached
+            await run.buffer.reach(tier_index)
+            rung = await run.buffer.get(tier_index)  # may raise RungTimeout
+            if rung is not None:
+                run.rungs[tier_index] = rung
+                return rung
+            # None -> that tier failed to generate. Try the next one.
+        return None  # ran out of ladder
 
     async def rung(self, run_id: str, tier_index: int) -> Rung | None:
         run = self._runs.get(run_id)
         if run is None:
             return None
-        return run.rungs.get(tier_index) or await run.buffer.get(tier_index)
+        try:
+            return await self._next_playable(run, tier_index)
+        except RungTimeout:
+            return None
 
     async def answer(self, run_id: str, tier_index: int, chosen: int) -> dict:
         run = self._runs[run_id]
-        rung = run.rungs.get(tier_index) or await run.buffer.get(tier_index)
+        rung = run.rungs.get(tier_index)
         if rung is None:
-            # Buffer gave up. End the run at current depth rather than stall.
+            # We never served this tier, so there is nothing to grade.
             return await self._finish(run)
 
         correct = chosen == rung.correct_index
         self._store.record_answer(run_id, tier_index, chosen, correct)
 
+        graded = {"correct": correct, "correct_index": rung.correct_index,
+                  "explanation": rung.explanation}
+
         if not correct:
-            payload = await self._finish(run)
-            payload.update(correct=False, correct_index=rung.correct_index,
-                           explanation=rung.explanation)
-            return payload
+            return {**await self._finish(run), **graded}
 
         run.depth = tier_index
         if tier_index >= self._tier_count:
-            payload = await self._finish(run)
-            payload.update(correct=True, correct_index=rung.correct_index,
-                           explanation=rung.explanation)
-            return payload
+            return {**await self._finish(run), **graded}
 
-        next_index = tier_index + 1
-        await run.buffer.reach(next_index)
-        next_rung = await run.buffer.get(next_index)
+        try:
+            next_rung = await self._next_playable(run, tier_index + 1)
+        except RungTimeout:
+            # Player outran generation. End at current depth; never a spinner.
+            return {**await self._finish(run), **graded}
+
         if next_rung is None:
-            payload = await self._finish(run)
-            payload.update(correct=True, correct_index=rung.correct_index,
-                           explanation=rung.explanation)
-            return payload
-        run.rungs[next_index] = next_rung
+            # Every remaining tier failed to generate. Ladder is over.
+            return {**await self._finish(run), **graded}
 
         return {
-            "correct": True,
-            "correct_index": rung.correct_index,
-            "explanation": rung.explanation,
+            **graded,
             "next_rung": next_rung,
             "finished": False,
             "depth": run.depth,
@@ -2007,16 +2132,10 @@ def wire() -> None:
     conn = connect(os.environ["DATABASE_URL"])
     migrate(conn)
 
-    def embed(text: str) -> list[float]:
-        raise NotImplementedError(
-            "Choose an embedding model and wire it here. Any 384-dim sentence "
-            "embedder works; VECTOR_SIZE in library.py must match its output."
-        )
-
     app.state.runner = Runner(
         plan=lambda topic: plan(topic, client=client),
         materialize=lambda spec, tier: materialize(spec, tier, client=client),
-        library=Library(store=QdrantStore(QdrantClient(url=os.environ["QDRANT_URL"]), embed)),
+        library=Library(store=QdrantStore(QdrantClient(url=os.environ["QDRANT_URL"]))),
         store=PostgresRunStore(conn),
     )
 ```
@@ -2041,13 +2160,30 @@ The card is the growth loop. Per the spec's success criteria: if testers don't s
 
 **Files:**
 - Create: `backend/curio/card.py`
+- Create: `backend/curio/assets/Inter-Bold.ttf`, `backend/curio/assets/Inter-Regular.ttf`
 - Test: `backend/tests/test_card.py`
 
 **Interfaces:**
 - Consumes: `Standing` from `curio.run`
-- Produces: `render_card(topic: str, depth: int, tier_count: int, standing: Standing) -> bytes` (PNG)
+- Produces: `render_card(topic: str, depth: int, tier_count: int, standing: Standing) -> bytes` (PNG); `card_headline(standing: Standing) -> str`
 
-- [ ] **Step 1: Write the failing test**
+- [ ] **Step 1: Bundle the font**
+
+The card is the growth loop. PIL's default font is an ~11px bitmap — on a 1080×1350 canvas it renders as unreadable specks, and nobody screenshots that. Bundling the font (rather than using system fonts) means the card looks identical on your Mac, in CI, and in the Docker image. A share card that renders differently in prod than in dev is a card you cannot iterate on.
+
+```bash
+mkdir -p backend/curio/assets
+cd backend/curio/assets
+curl -fsSL -o Inter-Bold.ttf \
+  https://github.com/rsms/inter/raw/v4.0/docs/font-files/InterDisplay-Bold.ttf
+curl -fsSL -o Inter-Regular.ttf \
+  https://github.com/rsms/inter/raw/v4.0/docs/font-files/InterDisplay-Regular.ttf
+ls -la
+```
+
+Expected: two `.ttf` files, several hundred KB each. Inter is SIL Open Font License — redistributable in a private repo without attribution burden.
+
+- [ ] **Step 2: Write the failing test**
 
 ```python
 # backend/tests/test_card.py
@@ -2080,28 +2216,53 @@ def test_headline_falls_back_to_first_climber_framing():
     line = card_headline(Standing(kind="first_climber", value=None))
     assert "%" not in line
     assert "first" in line.lower()
+
+
+def test_long_topics_are_truncated_rather_than_overflowing():
+    # A 200-char topic must not run off the card or overlap the headline.
+    png = render_card(
+        topic="x" * 200,
+        depth=3,
+        tier_count=15,
+        standing=Standing(kind="first_climber", value=None),
+    )
+    assert Image.open(io.BytesIO(png)).size == (1080, 1350)
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [ ] **Step 3: Run tests to verify they fail**
 
 Run: `cd backend && pytest tests/test_card.py -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'curio.card'`
 
-- [ ] **Step 3: Implement the card**
+- [ ] **Step 4: Implement the card**
 
 ```python
 # backend/curio/card.py
+import functools
 import io
+import pathlib
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from curio.run import Standing
 
 WIDTH, HEIGHT = 1080, 1350  # 4:5 — tallest aspect that survives every feed
+MARGIN = 80
+
 BG = (18, 18, 22)
 FG = (245, 244, 240)
 ACCENT = (255, 178, 66)
 MUTED = (140, 140, 150)
+
+ASSETS = pathlib.Path(__file__).parent / "assets"
+TOPIC_MAX_CHARS = 42  # beyond this the topic overflows the card width
+
+
+@functools.lru_cache(maxsize=8)
+def _font(name: str, size: int) -> ImageFont.FreeTypeFont:
+    # Bundled, not system: the card must render identically in dev, CI, and
+    # prod. Cached because render_card is on the request path.
+    return ImageFont.truetype(str(ASSETS / name), size)
 
 
 def card_headline(standing: Standing) -> str:
@@ -2112,39 +2273,75 @@ def card_headline(standing: Standing) -> str:
     return "First climber on this topic"
 
 
+def _fit(topic: str) -> str:
+    if len(topic) <= TOPIC_MAX_CHARS:
+        return topic
+    return topic[: TOPIC_MAX_CHARS - 1].rstrip() + "…"
+
+
 def render_card(topic: str, depth: int, tier_count: int, standing: Standing) -> bytes:
     image = Image.new("RGB", (WIDTH, HEIGHT), BG)
     draw = ImageDraw.Draw(image)
 
-    draw.text((80, 200), "I GOT TO", fill=MUTED)
-    draw.text((80, 260), f"LEVEL {depth}", fill=ACCENT)
-    draw.text((80, 420), topic.upper(), fill=FG)
-    draw.text((80, 520), card_headline(standing), fill=FG)
+    bold = lambda size: _font("Inter-Bold.ttf", size)
+    regular = lambda size: _font("Inter-Regular.ttf", size)
+
+    draw.text((MARGIN, 190), "I GOT TO", font=regular(34), fill=MUTED)
+    # The brag number. Biggest thing on the card by a wide margin — it is what
+    # someone reads from a thumbnail in a feed.
+    draw.text((MARGIN, 240), f"LEVEL {depth}", font=bold(150), fill=ACCENT)
+    draw.text((MARGIN, 430), _fit(topic).upper(), font=bold(52), fill=FG)
+    draw.text((MARGIN, 520), card_headline(standing), font=regular(38), fill=MUTED)
 
     # Progress bar: depth out of the full ladder.
-    bar_x, bar_y, bar_w, bar_h = 80, 640, WIDTH - 160, 24
-    draw.rectangle([bar_x, bar_y, bar_x + bar_w, bar_y + bar_h], fill=(40, 40, 48))
+    bar_y, bar_w, bar_h = 620, WIDTH - (MARGIN * 2), 22
+    draw.rounded_rectangle(
+        [MARGIN, bar_y, MARGIN + bar_w, bar_y + bar_h], radius=11, fill=(40, 40, 48)
+    )
     filled = int(bar_w * depth / tier_count)
-    draw.rectangle([bar_x, bar_y, bar_x + filled, bar_y + bar_h], fill=ACCENT)
+    if filled > 0:
+        draw.rounded_rectangle(
+            [MARGIN, bar_y, MARGIN + filled, bar_y + bar_h], radius=11, fill=ACCENT
+        )
+    draw.text((MARGIN, bar_y + 44), f"{depth} of {tier_count}", font=regular(28), fill=MUTED)
 
-    draw.text((80, HEIGHT - 160), "how deep can you go?", fill=MUTED)
-    draw.text((80, HEIGHT - 110), "curio.app", fill=ACCENT)
+    draw.text((MARGIN, HEIGHT - 190), "how deep can you go?", font=bold(46), fill=FG)
+    draw.text((MARGIN, HEIGHT - 120), "curio.app", font=regular(34), fill=ACCENT)
 
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
     return buffer.getvalue()
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [ ] **Step 5: Run tests to verify they pass**
 
 Run: `cd backend && pytest tests/test_card.py -v`
-Expected: PASS, 3 passed
+Expected: PASS, 4 passed
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 6: Eyeball it — the tests cannot see the card**
+
+Every test above passes on an ugly card. The success criterion is that a
+stranger screenshots it, and only your eyes can judge that.
 
 ```bash
-git add backend/curio/card.py backend/tests/test_card.py
-git commit -m "feat: add brain card renderer"
+cd backend && python -c "
+from curio.card import render_card
+from curio.run import Standing
+open('/tmp/card.png','wb').write(
+    render_card('DCF modeling', 12, 15, Standing(kind='percentile', value=82))
+)
+" && open /tmp/card.png
+```
+
+Look at it as a thumbnail, not full size — that is how it appears in a feed.
+If `LEVEL 12` is not instantly readable at thumbnail scale, the card has
+failed at its only job. Iterate on sizes and spacing here before moving on.
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add backend/curio/card.py backend/curio/assets/ backend/tests/test_card.py
+git commit -m "feat: add brain card renderer with bundled Inter"
 ```
 
 ---

@@ -50,6 +50,17 @@ def test_lookup_rejects_below_threshold():
     assert lib.lookup("DCF for banks") is None
 
 
+def test_lookup_rejects_below_threshold_even_with_exact_text_match():
+    # Isolates the cosine-threshold guard: normalized text matches exactly
+    # (so the text guard can't be the one rejecting), but the score is below
+    # threshold. Only the threshold check can produce None here.
+    store = FakeVectorStore()
+    lib = Library(store=store)
+    lib.store("DCF modeling", _spec("DCF modeling"))
+    store.next_score = 0.80
+    assert lib.lookup("DCF modeling") is None
+
+
 def test_lookup_rejects_high_score_when_normalized_text_differs():
     # The dangerous case: "DCF" embeds close to "DCF for banks" but serving
     # the banks ladder for a plain DCF request is subtly wrong.

@@ -1,5 +1,10 @@
 import functools
 import re
+import uuid
+
+from fastembed import TextEmbedding
+from qdrant_client import QdrantClient
+from qdrant_client.models import Distance, PointStruct, VectorParams
 
 from curio.config import EMBED_MODEL, LIBRARY_COSINE_THRESHOLD
 from curio.models import LadderSpec
@@ -36,12 +41,6 @@ class Library:
         self._store.upsert(normalize_topic(topic), spec)
 
 
-import json
-
-from fastembed import TextEmbedding
-from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, PointStruct, VectorParams
-
 COLLECTION = "ladder_specs"
 # Must match EMBED_MODEL's output dimension. BAAI/bge-small-en-v1.5 is 384.
 VECTOR_SIZE = 384
@@ -74,11 +73,15 @@ class QdrantStore:
             )
 
     def upsert(self, normalized: str, spec: LadderSpec) -> None:
+        # Deterministic ID so re-storing the same topic overwrites the same
+        # point instead of accumulating duplicates across process restarts
+        # (Python's string hashing is randomized per-process via PYTHONHASHSEED).
+        point_id = str(uuid.uuid5(uuid.NAMESPACE_URL, normalized))
         self._client.upsert(
             collection_name=COLLECTION,
             points=[
                 PointStruct(
-                    id=abs(hash(normalized)) % (2**63),
+                    id=point_id,
                     vector=self._embed(normalized),
                     payload={"normalized": normalized, "spec": spec.model_dump_json()},
                 )
@@ -86,9 +89,9 @@ class QdrantStore:
         )
 
     def search(self, topic: str):
-        hits = self._client.search(
+        response = self._client.query_points(
             collection_name=COLLECTION,
-            query_vector=self._embed(normalize_topic(topic)),
+            query=self._embed(normalize_topic(topic)),
             limit=5,
         )
         return [
@@ -97,5 +100,5 @@ class QdrantStore:
                 hit.payload["normalized"],
                 LadderSpec.model_validate_json(hit.payload["spec"]),
             )
-            for hit in hits
+            for hit in response.points
         ]

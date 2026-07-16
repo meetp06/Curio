@@ -9,3 +9,4 @@ out/
 .superpowers/
 backend/evals/out/
 .DS_Store
+*.egg-info/

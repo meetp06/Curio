@@ -976,11 +976,14 @@ def test_lookup_returns_spec_on_strong_match():
 
 
 def test_lookup_rejects_below_threshold():
+    # Same topic text, so the normalized-text guard CANNOT fire — this
+    # isolates the cosine threshold. Without it, deleting the threshold check
+    # leaves every test in this file still passing.
     store = FakeVectorStore()
     lib = Library(store=store)
     lib.store("DCF modeling", _spec("DCF modeling"))
     store.next_score = 0.80
-    assert lib.lookup("DCF for banks") is None
+    assert lib.lookup("DCF modeling") is None
 
 
 def test_lookup_rejects_high_score_when_normalized_text_differs():
@@ -1050,8 +1053,8 @@ Expected: PASS, 5 passed
 - [ ] **Step 5: Add the Qdrant-backed store**
 
 ```python
-# append to backend/curio/library.py
-import json
+# append to backend/curio/library.py — imports belong at the top of the file
+import uuid
 
 from fastembed import TextEmbedding
 from qdrant_client import QdrantClient
@@ -1089,11 +1092,15 @@ class QdrantStore:
             )
 
     def upsert(self, normalized: str, spec: LadderSpec) -> None:
+        # Deterministic ID so re-storing the same topic overwrites the same
+        # point instead of accumulating duplicates across process restarts
+        # (Python's string hashing is randomized per-process via PYTHONHASHSEED).
+        point_id = str(uuid.uuid5(uuid.NAMESPACE_URL, normalized))
         self._client.upsert(
             collection_name=COLLECTION,
             points=[
                 PointStruct(
-                    id=abs(hash(normalized)) % (2**63),
+                    id=point_id,
                     vector=self._embed(normalized),
                     payload={"normalized": normalized, "spec": spec.model_dump_json()},
                 )
@@ -1101,9 +1108,9 @@ class QdrantStore:
         )
 
     def search(self, topic: str):
-        hits = self._client.search(
+        response = self._client.query_points(
             collection_name=COLLECTION,
-            query_vector=self._embed(normalize_topic(topic)),
+            query=self._embed(normalize_topic(topic)),
             limit=5,
         )
         return [
@@ -1112,9 +1119,15 @@ class QdrantStore:
                 hit.payload["normalized"],
                 LadderSpec.model_validate_json(hit.payload["spec"]),
             )
-            for hit in hits
+            for hit in response.points
         ]
 ```
+
+> **API note:** `query_points` (not `search`) is correct for qdrant-client 1.12+.
+> `.search()` was removed. `query_points` takes `query=` (not `query_vector=`)
+> and returns a `QueryResponse` whose `.points` are `ScoredPoint`s carrying
+> `.score` and `.payload`. Verify against the installed client before changing
+> this — do not write it from memory.
 
 - [ ] **Step 6: Run the full suite**
 

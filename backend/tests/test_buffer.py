@@ -70,6 +70,20 @@ async def test_timeout_raises_rather_than_returning_none():
         await buf.get(2)
 
 
+async def test_timeout_reuses_inflight_generation_instead_of_regenerating():
+    # The shield in get() must keep a timed-out task alive so a later get()
+    # for the same tier reuses it instead of starting generation over.
+    gen = FakeGenerator(delay=0.05)
+    buf = RungBuffer(generate=gen, tier_count=15, wait_seconds=0.01)
+    await buf.reach(1)
+    with pytest.raises(RungTimeout):
+        await buf.get(2)
+    await buf.drain()  # let the still-running in-flight generation finish
+    rung = await buf.get(2)
+    assert rung.tier_index == 2
+    assert gen.requested.count(2) == 1  # reused, not regenerated
+
+
 async def test_failed_tier_returns_none_so_caller_can_skip_it():
     gen = FakeGenerator(fail_tiers=[2])
     buf = RungBuffer(generate=gen, tier_count=15)

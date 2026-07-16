@@ -7,7 +7,7 @@ from curio.config import MAX_MATERIALIZE_PER_RUN, TIER_COUNT
 from curio.errors import CurioError
 from curio.library import normalize_topic
 from curio.models import LadderSpec, Rung
-from curio.run import Standing, score_for, standing_for
+from curio.run import score_for, standing_for
 
 
 class RunBudgetExceeded(CurioError):
@@ -83,8 +83,14 @@ class Runner:
         try:
             rung = await self._next_playable(run, 1)
         except RungTimeout as exc:
+            # reach(1) already kicked off prefetch for tiers 2-3 (BUFFER_AHEAD).
+            # We're raising without ever reaching _finish(), so drain here too
+            # or a background tier failing later leaves its exception
+            # unretrieved (asyncio "Task exception was never retrieved").
+            await run.buffer.drain()
             raise CurioError("first rung timed out") from exc
         if rung is None:
+            await run.buffer.drain()
             raise CurioError("could not materialize any rung for this ladder")
         return run_id, rung
 

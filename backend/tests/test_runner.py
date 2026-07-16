@@ -1,5 +1,6 @@
 import pytest
 
+from curio.errors import CurioError
 from curio.models import LadderSpec, Rung, Tier
 from curio.runner import RunBudgetExceeded, Runner
 
@@ -257,6 +258,125 @@ async def test_run_ending_reaps_failed_background_prefetch_without_warning():
         # reference and forcing a cycle collection is what actually finalizes
         # it while the loop is still running, which is when a missing
         # drain() would surface as "Task exception was never retrieved".
+        del runner
+        gc.collect()
+        await asyncio.sleep(0)
+        gc.collect()
+    finally:
+        loop.set_exception_handler(previous_handler)
+
+    assert unhandled == [], f"unretrieved task exception(s): {unhandled}"
+
+
+async def test_mid_ladder_timeout_ends_the_run_gracefully_instead_of_raising():
+    """RungBuffer.get() RAISES RungTimeout (unlike the None/skip path above)
+    when a tier takes too long. _next_playable lets it propagate; answer()
+    must catch it and finish the run at current depth -- never let it leak
+    out as an unhandled exception (that would be an unhandled 500). This was
+    previously untested: delete the `except RungTimeout` in answer() and
+    every other runner test still passes.
+
+    The Runner builds its own RungBuffer internally with the production
+    RUNG_WAIT_SECONDS (3.0s) -- too slow for a test, and we're told not to
+    add a constructor knob just to shrink it. So instead we reach into the
+    already-constructed buffer for *this run* (same technique the budget
+    test above uses on `runner._budget`) and shrink its wait cap after
+    start() succeeds for tier 1. Tier 2's materialize then really does sleep
+    past that cap in a background thread, so buffer.get(2) hits the real
+    asyncio.wait_for timeout and raises a genuine RungTimeout -- nothing
+    here is mocked or faked.
+    """
+    import time
+
+    def slow_on_tier_two(spec, tier_index):
+        if tier_index == 2:
+            time.sleep(0.3)  # sleeps past the shrunk wait cap below
+        return _rung(tier_index)
+
+    runner = Runner(
+        plan=lambda topic: _spec(topic),
+        materialize=slow_on_tier_two,
+        library=FakeLibrary(hit=_spec()),
+        store=FakeRunStore(),
+    )
+    run_id, first = await runner.start("DCF modeling", player_id="p1")
+    assert first.tier_index == 1
+
+    # Tier 2 (and 3) prefetch already started during start()'s reach(1).
+    # Shrink this run's wait cap so answer()'s fetch of tier 2 times out in
+    # ~50ms instead of the real 3s RUNG_WAIT_SECONDS.
+    runner._runs[run_id].buffer._wait_seconds = 0.05
+
+    result = await runner.answer(run_id, tier_index=1, chosen=0)
+
+    assert result["finished"] is True
+    assert result["depth"] == 1  # climbed tier 1 before the timeout
+
+
+async def test_start_raises_on_first_rung_timeout_but_drains_buffer_first(monkeypatch):
+    """Task 8 follow-up: start()'s error exits (rung is None, or first-rung
+    RungTimeout) used to raise WITHOUT draining the buffer, even though
+    reach(1) already kicked off background prefetch for tiers 2-3
+    (BUFFER_AHEAD=2). If tier 1 times out, start() raises CurioError right
+    away -- but tiers 2 and 3 are already running in the background. If one
+    of them fails and nothing ever awaits it, asyncio logs "Task exception
+    was never retrieved" on stderr. start() must drain before raising, same
+    as _finish() already does on the answer() path.
+
+    Note: the *other* error exit (every tier returns None) is not actually
+    reachable in an unsafe state -- _next_playable's walk calls buffer.get()
+    for every tier index up to tier_count before giving up, which already
+    retrieves every task's result/exception along the way as it goes. The
+    RungTimeout exit is the one that can genuinely leave background tasks
+    stranded, since it stops the walk early while ahead-tasks are still in
+    flight. This test exercises that exit.
+
+    The wait cap is read by RungBuffer.get() the instant it builds its
+    asyncio.wait_for(...) call, inside the same uninterrupted step as
+    start()'s reach()+get() for tier 1 -- there is no `await` boundary in
+    between where a test could reach in and shrink `_wait_seconds` after
+    the fact (unlike the answer()-path test above, where tier 1 already
+    succeeded and returned control before tier 2 is ever fetched). So
+    instead of a timing trick, we monkeypatch `curio.runner.RungBuffer`
+    (the name Runner.start() calls, not a change to runner.py itself) to a
+    thin factory that forces a small wait_seconds; pytest's monkeypatch
+    fixture restores the real class automatically after the test. No
+    constructor knob was added to Runner and no production default changed.
+    """
+    import asyncio
+    import gc
+    import time
+
+    import curio.runner as runner_module
+    from curio.buffer import RungBuffer
+
+    def fast_buffer(generate, tier_count, **kwargs):
+        kwargs["wait_seconds"] = 0.05
+        return RungBuffer(generate, tier_count, **kwargs)
+
+    monkeypatch.setattr(runner_module, "RungBuffer", fast_buffer)
+
+    def slow_then_flaky_materialize(spec, tier_index):
+        if tier_index == 1:
+            time.sleep(0.3)  # forces buffer.get(1) to genuinely time out
+            return _rung(1)
+        raise RuntimeError(f"tier {tier_index} is cursed")  # tiers 2, 3 fail in the background
+
+    runner = Runner(
+        plan=lambda topic: _spec(topic),
+        materialize=slow_then_flaky_materialize,
+        library=FakeLibrary(hit=_spec()),
+        store=FakeRunStore(),
+    )
+
+    loop = asyncio.get_running_loop()
+    unhandled = []
+    previous_handler = loop.get_exception_handler()
+    loop.set_exception_handler(lambda loop, context: unhandled.append(context))
+    try:
+        with pytest.raises(CurioError):
+            await runner.start("DCF modeling", player_id="p1")
+
         del runner
         gc.collect()
         await asyncio.sleep(0)

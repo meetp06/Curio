@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+node_modules/
+.next/
+out/
+.superpowers/
+backend/evals/out/
+.DS_Store

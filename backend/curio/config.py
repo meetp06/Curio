@@ -22,3 +22,7 @@ LIBRARY_COSINE_THRESHOLD = 0.95
 # no API call, so it stays out of the 30-second budget. Output is 384-dim;
 # VECTOR_SIZE in library.py must match.
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+
+# Hard ceiling on materialize calls per run. TIER_COUNT plus a small retry
+# allowance. A runaway loop should hit a ceiling, not your card.
+MAX_MATERIALIZE_PER_RUN = 20

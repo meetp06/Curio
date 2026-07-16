@@ -30,6 +30,14 @@ export async function startRun(topic: string) {
   return response.json() as Promise<{ run_id: string; rung: PublicRung }>;
 }
 
+export async function fetchRung(runId: string, tierIndex: number) {
+  const response = await fetch(`${BASE}/runs/${runId}/rung/${tierIndex}`, {
+    credentials: "include",
+  });
+  if (!response.ok) throw new Error("Something went wrong. Try again.");
+  return response.json() as Promise<{ rung: PublicRung }>;
+}
+
 export async function submitAnswer(runId: string, tierIndex: number, chosen: number) {
   const response = await fetch(`${BASE}/runs/${runId}/answer`, {
     method: "POST",

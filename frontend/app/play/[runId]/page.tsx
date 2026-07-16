@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { use, useState } from "react";
-import { submitAnswer, type PublicRung } from "@/lib/api";
+import { use, useEffect, useState } from "react";
+import { fetchRung, submitAnswer, type PublicRung } from "@/lib/api";
 
 export default function Play({ params }: { params: Promise<{ runId: string }> }) {
   const { runId } = use(params);
@@ -11,6 +11,10 @@ export default function Play({ params }: { params: Promise<{ runId: string }> })
   const [revealed, setRevealed] = useState<number | null>(null);
   const [correctIndex, setCorrectIndex] = useState<number | null>(null);
   const [explanation, setExplanation] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchRung(runId, 1).then(({ rung }) => setRung(rung));
+  }, [runId]);
 
   async function choose(index: number) {
     if (!rung || revealed !== null) return;

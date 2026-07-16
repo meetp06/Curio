@@ -98,6 +98,12 @@ Model split is **by task, not by topic**:
 This matches the PDF's "cheap model for generation, premium model for hard topics" but splits by
 task rather than topic, which is more defensible.
 
+**Update (2026-07-16):** the materializer was switched from Sonnet 5 to `claude-opus-4-8` at the
+user's request — both units now run Opus 4.8. This raises per-question quality and cost, and
+tightens the 30-second bar (Opus is slower than Sonnet); the materializer omits `thinking`, so on
+Opus 4.8 it runs without thinking, which keeps that call as fast as the tier allows. Revisit if
+the latency test (Task 12) fails.
+
 **Prompt caching:** the `LadderSpec` is the stable prefix of every materialize call for a topic.
 Cache the spec; vary only the tier number after the breakpoint. Rungs 2–15 read the spec at
 ~0.1× instead of re-sending it 14 times. Verify with `usage.cache_read_input_tokens` — if it is

@@ -14,7 +14,7 @@
 
 Every task's requirements implicitly include this section.
 
-- **Models are fixed:** planner uses `claude-opus-4-8`; materializer uses `claude-sonnet-5`. Never substitute. These exact ID strings are complete — never append date suffixes.
+- **Models are fixed:** planner uses `claude-opus-4-8`; materializer uses `claude-opus-4-8`. Never substitute. These exact ID strings are complete — never append date suffixes.
 - **Structured output only.** Both LLM units call `client.messages.parse(..., output_format=<PydanticModel>)` and read `response.parsed_output`. Never parse prose. Never regex model output.
 - **Always check `response.stop_reason == "refusal"` before reading `parsed_output`.** Refusals return HTTP 200 with unusable output. An unguarded read crashes.
 - **JSON Schema limits:** numerical/string constraints (`minimum`, `maxLength`, `min_items`) are NOT supported by structured outputs. The Python SDK strips them and validates client-side. Do not rely on them for model-side enforcement — validate explicitly in Python.
@@ -139,7 +139,7 @@ asyncio_mode = "auto"
 TIER_COUNT = 15
 
 PLANNER_MODEL = "claude-opus-4-8"
-MATERIALIZER_MODEL = "claude-sonnet-5"
+MATERIALIZER_MODEL = "claude-opus-4-8"
 
 MAX_TOKENS = 16000
 
@@ -570,7 +570,7 @@ def test_materialize_returns_rung():
 def test_materialize_uses_sonnet():
     client = FakeClient([FakeResponse(parsed_output=_rung())])
     materialize(_spec(), 7, client=client)
-    assert client.messages.calls[0]["model"] == "claude-sonnet-5"
+    assert client.messages.calls[0]["model"] == "claude-opus-4-8"
 
 
 def test_materialize_sends_full_spec_so_model_can_see_neighbouring_tiers():
@@ -2173,28 +2173,28 @@ The card is the growth loop. Per the spec's success criteria: if testers don't s
 
 **Files:**
 - Create: `backend/curio/card.py`
-- Create: `backend/curio/assets/Inter-Bold.ttf`, `backend/curio/assets/Inter-Regular.ttf`
+- Bundle: `backend/curio/assets/Inter-Variable.ttf` (already downloaded and committed by the controller — see Step 1)
 - Test: `backend/tests/test_card.py`
 
 **Interfaces:**
 - Consumes: `Standing` from `curio.run`
 - Produces: `render_card(topic: str, depth: int, tier_count: int, standing: Standing) -> bytes` (PNG); `card_headline(standing: Standing) -> str`
 
-- [ ] **Step 1: Bundle the font**
+- [ ] **Step 1: Font is already bundled**
 
-The card is the growth loop. PIL's default font is an ~11px bitmap — on a 1080×1350 canvas it renders as unreadable specks, and nobody screenshots that. Bundling the font (rather than using system fonts) means the card looks identical on your Mac, in CI, and in the Docker image. A share card that renders differently in prod than in dev is a card you cannot iterate on.
+The card is the growth loop. PIL's default font is an ~11px bitmap — on a 1080×1350 canvas it renders as unreadable specks, and nobody screenshots that. Bundling the font (rather than using system fonts) means the card looks identical on your Mac, in CI, and in the Docker image.
+
+`backend/curio/assets/Inter-Variable.ttf` (~877KB, Inter, SIL Open Font License) is **already on disk** — the controller downloaded it from the google/fonts mirror after the original rsms/inter URLs 404'd. Confirm it exists and is a valid TrueType file before writing code:
 
 ```bash
-mkdir -p backend/curio/assets
-cd backend/curio/assets
-curl -fsSL -o Inter-Bold.ttf \
-  https://github.com/rsms/inter/raw/v4.0/docs/font-files/InterDisplay-Bold.ttf
-curl -fsSL -o Inter-Regular.ttf \
-  https://github.com/rsms/inter/raw/v4.0/docs/font-files/InterDisplay-Regular.ttf
-ls -la
+cd backend && .venv/bin/python -c "
+from PIL import ImageFont
+f = ImageFont.truetype('curio/assets/Inter-Variable.ttf', 100)
+print('instances:', [n.decode() if isinstance(n, bytes) else n for n in f.get_variation_names()])
+"
 ```
 
-Expected: two `.ttf` files, several hundred KB each. Inter is SIL Open Font License — redistributable in a private repo without attribution burden.
+Expected: a list including `Regular` and `Bold`. This is a **variable font** — one file carrying every weight — so `card.py` selects a weight with `set_variation_by_name`, not by loading separate Bold/Regular files.
 
 - [ ] **Step 2: Write the failing test**
 
@@ -2268,14 +2268,18 @@ ACCENT = (255, 178, 66)
 MUTED = (140, 140, 150)
 
 ASSETS = pathlib.Path(__file__).parent / "assets"
+FONT_FILE = ASSETS / "Inter-Variable.ttf"
 TOPIC_MAX_CHARS = 42  # beyond this the topic overflows the card width
 
 
-@functools.lru_cache(maxsize=8)
-def _font(name: str, size: int) -> ImageFont.FreeTypeFont:
-    # Bundled, not system: the card must render identically in dev, CI, and
-    # prod. Cached because render_card is on the request path.
-    return ImageFont.truetype(str(ASSETS / name), size)
+@functools.lru_cache(maxsize=16)
+def _font(weight: str, size: int) -> ImageFont.FreeTypeFont:
+    # One bundled variable font, weight selected per call. Bundled (not system)
+    # so the card renders identically in dev, CI, and prod. Cached because
+    # render_card is on the request path and truetype()+set_variation is slow.
+    font = ImageFont.truetype(str(FONT_FILE), size)
+    font.set_variation_by_name(weight)  # "Bold" | "Regular" — see get_variation_names()
+    return font
 
 
 def card_headline(standing: Standing) -> str:
@@ -2296,8 +2300,8 @@ def render_card(topic: str, depth: int, tier_count: int, standing: Standing) -> 
     image = Image.new("RGB", (WIDTH, HEIGHT), BG)
     draw = ImageDraw.Draw(image)
 
-    bold = lambda size: _font("Inter-Bold.ttf", size)
-    regular = lambda size: _font("Inter-Regular.ttf", size)
+    bold = lambda size: _font("Bold", size)
+    regular = lambda size: _font("Regular", size)
 
     draw.text((MARGIN, 190), "I GOT TO", font=regular(34), fill=MUTED)
     # The brag number. Biggest thing on the card by a wide margin — it is what
@@ -2353,8 +2357,8 @@ failed at its only job. Iterate on sizes and spacing here before moving on.
 - [ ] **Step 7: Commit**
 
 ```bash
-git add backend/curio/card.py backend/curio/assets/ backend/tests/test_card.py
-git commit -m "feat: add brain card renderer with bundled Inter"
+git add backend/curio/card.py backend/curio/assets/Inter-Variable.ttf backend/tests/test_card.py
+git commit -m "feat: add brain card renderer with bundled Inter variable font"
 ```
 
 ---

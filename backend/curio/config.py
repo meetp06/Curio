@@ -1,7 +1,7 @@
 TIER_COUNT = 15
 
 PLANNER_MODEL = "claude-opus-4-8"
-MATERIALIZER_MODEL = "claude-sonnet-5"
+MATERIALIZER_MODEL = "claude-opus-4-8"
 
 MAX_TOKENS = 16000
 

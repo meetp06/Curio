@@ -30,10 +30,10 @@ def test_materialize_returns_rung():
     assert len(rung.options) == 4
 
 
-def test_materialize_uses_sonnet():
+def test_materialize_uses_the_configured_model():
     client = FakeClient([FakeResponse(parsed_output=_rung())])
     materialize(_spec(), 7, client=client)
-    assert client.messages.calls[0]["model"] == "claude-sonnet-5"
+    assert client.messages.calls[0]["model"] == "claude-opus-4-8"
 
 
 def test_materialize_sends_full_spec_so_model_can_see_neighbouring_tiers():

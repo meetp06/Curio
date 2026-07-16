@@ -1,0 +1,11 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: curio
+      POSTGRES_PASSWORD: curio
+      POSTGRES_DB: curio
+    ports: ["5432:5432"]
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["6333:6333"]

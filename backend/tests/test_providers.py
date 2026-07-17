@@ -94,7 +94,7 @@ def test_groq_client_ignores_thinking_kwarg():
     assert isinstance(resp.parsed_output, Rung)
 
 
-def test_groq_client_requests_json_mode_and_injects_schema():
+def test_groq_client_requests_strict_json_schema():
     fake = _FakeOpenAI([_valid_rung_json()])
     GroqClient(fake).messages.parse(
         model="openai/gpt-oss-120b",
@@ -104,13 +104,17 @@ def test_groq_client_requests_json_mode_and_injects_schema():
         output_format=Rung,
     )
     call = fake.chat.completions.calls[0]
-    # JSON mode so the model returns parseable JSON, not prose.
-    assert call["response_format"] == {"type": "json_object"}
-    # The word "json" must appear in the prompt (OpenAI/Groq JSON-mode rule),
-    # and the schema is injected so the model knows the exact shape.
-    system_sent = call["messages"][0]["content"].lower()
-    assert "json" in system_sent
-    assert "correct_index" in system_sent  # a field from the Rung schema
+    # Strict json_schema mode grammar-constrains the output — loose json_object
+    # mode lets open models emit structurally-wrong JSON. The schema is enforced
+    # by the API, so it is NOT injected into the prompt (saves TPM).
+    rf = call["response_format"]
+    assert rf["type"] == "json_schema"
+    assert rf["json_schema"]["strict"] is True
+    assert rf["json_schema"]["name"] == "Rung"
+    schema = rf["json_schema"]["schema"]
+    assert schema["additionalProperties"] is False
+    assert set(schema["required"]) == set(schema["properties"].keys())
+    assert "correct_index" not in call["messages"][0]["content"]  # not in prompt
 
 
 def test_groq_client_retries_bad_json_then_succeeds():

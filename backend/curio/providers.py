@@ -43,14 +43,30 @@ def _user_text(messages: list[dict]) -> str:
     return ""
 
 
-def _schema_instruction(output_format: type[BaseModel]) -> str:
-    schema = json.dumps(output_format.model_json_schema())
-    # The literal word "json" is required for OpenAI/Groq JSON mode; the schema
-    # tells the model the exact shape to emit.
-    return (
-        "Return ONLY a single valid JSON object — no prose, no markdown fences — "
-        f"that conforms to this JSON schema:\n{schema}"
-    )
+def _strict_schema(output_format: type[BaseModel]) -> dict:
+    """Turn a Pydantic schema into a Groq/OpenAI strict-mode json_schema.
+
+    Strict mode grammar-constrains the model to emit exactly this shape, which
+    is essential: open models in loose JSON mode return parseable-but-malformed
+    JSON (arrays of strings where objects belong, unescaped commas splitting
+    fields). Strict mode requires every object to set additionalProperties:false
+    and list all properties as required.
+    """
+    schema = output_format.model_json_schema()
+
+    def enforce(node):
+        if isinstance(node, dict):
+            if node.get("type") == "object":
+                node["required"] = list(node.get("properties", {}).keys())
+                node["additionalProperties"] = False
+            for value in node.values():
+                enforce(value)
+        elif isinstance(node, list):
+            for value in node:
+                enforce(value)
+
+    enforce(schema)
+    return schema
 
 
 class _GroqMessages:
@@ -72,18 +88,33 @@ class _GroqMessages:
         **_ignored,
     ) -> _StructuredResponse:
         del thinking  # Groq has no thinking control; the planner still passes it
-        system_prompt = f"{system}\n\n{_schema_instruction(output_format)}"
+        # Schema is enforced by strict json_schema mode (below), so it does NOT
+        # need injecting into the prompt — keeping the prompt lean also saves
+        # input tokens against the free tier's tight TPM budget.
         chat_messages = [
-            {"role": "system", "content": system_prompt},
+            {"role": "system", "content": system},
             {"role": "user", "content": _user_text(messages)},
         ]
+        response_format = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": output_format.__name__,
+                "schema": _strict_schema(output_format),
+                "strict": True,
+            },
+        }
+
+        # Groq free tier counts reserved completion tokens against TPM, so cap
+        # well under the Anthropic-sized max_tokens the caller passes.
+        completion_tokens = min(max_tokens, config.GROQ_MAX_TOKENS)
 
         for _ in range(self._max_attempts):
             completion = self._client.chat.completions.create(
                 model=model,
                 messages=chat_messages,
-                response_format={"type": "json_object"},
-                max_completion_tokens=max_tokens,
+                response_format=response_format,
+                max_completion_tokens=completion_tokens,
+                reasoning_effort=config.GROQ_REASONING_EFFORT,
             )
             text = completion.choices[0].message.content
             try:

@@ -25,6 +25,17 @@ MATERIALIZER_MODEL = _MODELS[LLM_PROVIDER]["materializer"]
 # Groq's OpenAI-compatible endpoint. Only used when LLM_PROVIDER == "groq".
 GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 
+# Groq free tier caps tokens-per-minute (8000 TPM on gpt-oss-120b), and RESERVED
+# completion tokens count against it — so MAX_TOKENS (16000, sized for Anthropic)
+# 413s. Cap the Groq request well under the TPM limit, leaving room for the input
+# prompt. A LadderSpec/Rung needs only a few hundred tokens of actual output.
+GROQ_MAX_TOKENS = int(os.getenv("GROQ_MAX_TOKENS", "6000"))
+
+# gpt-oss is a reasoning model; reasoning tokens count toward both the token
+# budget and latency (the 30s bar). "low" keeps them short. "medium"/"high"
+# available if the planner needs deeper reasoning to order tiers well.
+GROQ_REASONING_EFFORT = os.getenv("GROQ_REASONING_EFFORT", "low")
+
 MAX_TOKENS = 16000
 
 # Buffer: materialize N+2 when the player reaches N.

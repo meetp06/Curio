@@ -68,9 +68,10 @@ class _GroqMessages:
         system: str,
         messages: list[dict],
         output_format: type[BaseModel],
-        thinking=None,  # accepted and ignored — Groq has no equivalent control
+        thinking=None,  # accepted for Anthropic API parity; see below
         **_ignored,
     ) -> _StructuredResponse:
+        del thinking  # Groq has no thinking control; the planner still passes it
         system_prompt = f"{system}\n\n{_schema_instruction(output_format)}"
         chat_messages = [
             {"role": "system", "content": system_prompt},

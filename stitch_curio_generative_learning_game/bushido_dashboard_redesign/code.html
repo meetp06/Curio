@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bushido Dashboard - ZenCurio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#c9c6be",
+                        "primary-container": "#f4f1e8",
+                        "on-primary-container": "#6f6d66",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#2c160e",
+                        "tertiary-container": "#ffedeb",
+                        "secondary": "#4c56af",
+                        "surface-container": "#ffe9e3",
+                        "secondary-fixed": "#e0e0ff",
+                        "outline-variant": "#c9c6bd",
+                        "on-tertiary-fixed-variant": "#930010",
+                        "on-surface-variant": "#474740",
+                        "inverse-surface": "#442a22",
+                        "surface": "#fff8f6",
+                        "surface-container-high": "#ffe2da",
+                        "surface-bright": "#fff8f6",
+                        "primary": "#5f5f58",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#fbd1c4",
+                        "on-secondary-container": "#27308a",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline": "#78776f",
+                        "inverse-on-surface": "#ffede8",
+                        "background": "#f4f1e8", // Adjusted for paper feel
+                        "on-tertiary-container": "#cf2c2d",
+                        "surface-container-highest": "#ffdbd0",
+                        "inverse-primary": "#c9c6be",
+                        "on-secondary-fixed": "#000767",
+                        "surface-container-low": "#fff1ed",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-primary-fixed": "#1c1c17",
+                        "on-tertiary-fixed": "#410003",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#474741",
+                        "surface-tint": "#5f5f58",
+                        "on-background": "#2c160e",
+                        "tertiary": "#ba1a20",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "surface-variant": "#ffdbd0",
+                        "primary-fixed": "#e5e2da",
+                        "tertiary-fixed": "#ffdad6",
+                        "secondary-container": "#959efd"
+                    },
+                    fontFamily: {
+                        "body-md": ["Bricolage Grotesque", "sans-serif"],
+                        "headline-sm": ["Bricolage Grotesque", "sans-serif"],
+                        "body-lg": ["Bricolage Grotesque", "sans-serif"],
+                        "label-md": ["Bricolage Grotesque", "sans-serif"],
+                        "headline-md": ["Bricolage Grotesque", "sans-serif"],
+                        "display-lg-mobile": ["Bricolage Grotesque", "sans-serif"],
+                        "display-lg": ["Bricolage Grotesque", "sans-serif"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "700" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+                        "display-lg-mobile": ["36px", { lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800" }]
+                    },
+                    boxShadow: {
+                        'paper-1': '0 2px 4px rgba(93, 64, 55, 0.15)',
+                        'paper-2': '0 8px 12px rgba(93, 64, 55, 0.15)',
+                        'inner-fold': 'inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(93, 64, 55, 0.1)',
+                    },
+                    backgroundImage: {
+                        'paper-texture': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #f4f1e8;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E');
+        }
+        
+        .paper-fold-top-right {
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+            position: relative;
+        }
+        .paper-fold-top-right::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(225deg, transparent 50%, rgba(93,64,55,0.1) 50%);
+            box-shadow: -2px 2px 3px rgba(0,0,0,0.1);
+        }
+
+        .btn-paper {
+            transition: all 0.1s steps(5);
+        }
+        .btn-paper:active {
+            box-shadow: none !important;
+            transform: translate(2px, 2px);
+        }
+        
+        /* Stop motion animation for hero elements */
+        @keyframes subtle-float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+            100% { transform: translateY(0); }
+        }
+        .animate-stop-motion {
+            animation: subtle-float 3s steps(5, end) infinite;
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md pt-16 pb-20 md:pb-0 min-h-screen relative overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface dark:bg-surface-dim shadow-[0px_4px_0px_0px_rgba(33,42,62,0.05)] border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<button class="p-2 text-primary dark:text-primary-fixed hover:bg-surface-container-high transition-colors rounded-full active:translate-y-[2px] transition-transform duration-100">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+<h1 class="font-headline text-headline-md font-bold tracking-tight text-primary dark:text-primary-fixed tracking-tighter">ZenCurio</h1>
+</div>
+<div class="flex items-center">
+<span class="font-label text-label-md font-bold text-tertiary bg-tertiary-container px-3 py-1 rounded-sm shadow-paper-1 border border-[#5D4037] transform rotate-1">1,250 XP</span>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 md:px-margin-desktop py-8 md:py-12 space-y-12 relative z-10">
+<!-- Hero Section - Papercraft Art -->
+<section class="relative w-full h-[300px] md:h-[400px] rounded-sm overflow-hidden shadow-paper-2 border border-[#5D4037] bg-white group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-[steps(10)] group-hover:scale-105" data-alt="A meticulously crafted digital origami scene depicting a samurai archer drawing a bow. The landscape features deep blue stylized waves in the foreground and a large crimson red sun in the background. The aesthetic is heavily tactile, constructed from layered paper with realistic physical shadows, warm light, and visible paper grain textures. Colors are navy, crimson, and cream." style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLtxiWOGNUHdcnzneHrFQWdyamBlgg5DQc89Rp5AUhPW5ZwvFRZfzHOKC6nvKcLECUbNgGJ25WPg4njR13lljT2g9PAKinnQWNw6tYer00Q2m-XIepJbjMUtbbTJo6Hy0A3Oo3f-WvyMc1d6ST8JL1HKWeiasmaBXzwG98uyFg3aC89SJFmygKFJXIiqzSdjDHeZZMRCc6KuRFvSnYDzUxBOBq7R_AVgTO3L8NabEIAHOzZs0i_4XxNzxC2p')"></div>
+<!-- Overlay Content -->
+<div class="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent flex flex-col justify-end p-6 md:p-12">
+<div class="animate-stop-motion max-w-lg">
+<span class="inline-block px-3 py-1 bg-tertiary text-on-tertiary font-label-md uppercase tracking-widest shadow-paper-1 transform -skew-x-6 mb-4">Bushido Path</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-white drop-shadow-md mb-2">Master the Bow</h2>
+<p class="font-body-lg text-white/90 drop-shadow mb-6">Focus your mind. Draw your string. Discover today's curated artifacts from the Edo period.</p>
+<button class="btn-paper bg-white text-secondary font-label-md uppercase tracking-widest px-6 py-3 shadow-paper-1 border border-secondary flex items-center gap-2 w-fit">
+                        Begin Journey
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Streak Stamp -->
+<div class="absolute top-4 right-4 md:top-8 md:right-8 w-24 h-24 rounded-full bg-tertiary text-white flex flex-col items-center justify-center shadow-paper-2 border-4 border-double border-white/20 transform rotate-12 animate-stop-motion" style="animation-delay: 0.5s;">
+<span class="material-symbols-outlined text-3xl mb-1" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-headline-sm leading-tight text-center">12 Day<br/>Streak</span>
+</div>
+</section>
+<!-- Bento Grid Curiosities -->
+<section>
+<div class="flex items-center gap-3 mb-6 border-b-2 border-dashed border-outline-variant pb-2 relative">
+<span class="material-symbols-outlined text-secondary text-2xl">auto_stories</span>
+<h3 class="font-headline-md text-on-background">Today's Scrolls</h3>
+<!-- Fold crease effect on line -->
+<div class="absolute bottom-[-2px] left-0 w-full h-[2px] bg-gradient-to-b from-white/50 to-transparent"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Scroll 1 -->
+<div class="bg-surface rounded-sm p-6 shadow-paper-1 border border-[#5D4037] relative paper-fold-top-right transition-transform hover:-translate-y-1 hover:shadow-paper-2 duration-[steps(4)]">
+<div class="absolute top-0 left-0 w-full h-2 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZjRmMWU4IiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8cGF0aCBkPSJNMCAwbDhfOHY4aC04eiIgZmlsbD0iIzVENDAzNyIgZmlsbC1vcGFjaXR5PSIwLjI1Ii8+Cjwvc3ZnPg==')] opacity-20"></div>
+<div class="w-full h-32 bg-gray-200 mb-4 overflow-hidden border border-[#5D4037]/20 shadow-inner">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300" data-alt="A close up detailed macro shot of a folded paper origami crane. The paper is thick, textured, and cream-colored. Lighting is dramatic, highlighting the sharp angular folds and casting deep shadows on a stark white background. Minimalist Japanese aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiX61xqI5aS7fwTfnX_8c6wVheq5H_ybI9tqOmTsOrlIUPN5AUWHaSjYfGZOkXKb67RrOUF6eCgfIHQD10zwd6qCibZIsDnWpdnCLxgAkyPIG5-z7gOPUJjlHpwp4-UHC9k9QO2FHgnaBeIljQ8ROsLW2x3GYrZhuybOtdtPi4S4z4eqc1sxbLrOdAzYab-9gY4NICnbobcysQw7OdEwzpUI_SsrGHAIUVWWusvqEoRRqwbhymFxkmrzPZqIz3LAshkmkgjJTwCEvC"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-on-surface">The Crane's Flight</h4>
+<span class="material-symbols-outlined text-outline">bookmark_border</span>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-2 mb-4">An exploration of patience and precision in traditional paper folding techniques.</p>
+<button class="btn-paper w-full py-2 bg-secondary/10 text-secondary font-label-md uppercase border border-secondary border-dashed shadow-sm">Unroll</button>
+</div>
+<!-- Scroll 2 -->
+<div class="bg-surface rounded-sm p-6 shadow-paper-1 border border-[#5D4037] relative paper-fold-top-right transition-transform hover:-translate-y-1 hover:shadow-paper-2 duration-[steps(4)] md:col-span-2">
+<div class="absolute top-0 left-0 w-full h-2 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZjRmMWU4IiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8cGF0aCBkPSJNMCAwbDhfOHY4aC04eiIgZmlsbD0iIzVENDAzNyIgZmlsbC1vcGFjaXR5PSIwLjI1Ii8+Cjwvc3ZnPg==')] opacity-20"></div>
+<div class="flex flex-col md:flex-row gap-6 h-full">
+<div class="w-full md:w-1/2 h-48 md:h-full bg-gray-200 overflow-hidden border border-[#5D4037]/20 shadow-inner relative">
+<div class="absolute inset-0 bg-cover bg-center mix-blend-multiply opacity-80" data-alt="An ink wash painting (sumi-e) style digital illustration of a bamboo forest in the mist. The brush strokes are expressive and bold, using only shades of black ink on textured cream paper. The composition is asymmetrical, focusing on three strong bamboo stalks." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgTEbDfS_JwHHGjF07sjznlqiKceR48EuVcheAyFfPmXqI3MjJFsFVM0ib6alQuKuZFH7NPkPezmGaQ3OvlMpyYFegmOW8rgZW5K_-gjR5gFGGBgjcZdyw0jAtCu3byrE2FfrQYWc8DSONW9RMr6Cyx7ykcp5AxP_Xh1Ehix-YFVVmxp-cfH4HxMQ4cy8bMDyuyMO078TaZxRQ2OpIByc0k5-8IRUSCy3Qk4U9xzYfu4wszh3PS72s7ifPKdLghvbFxRHL1CI-4JtJ')"></div>
+</div>
+<div class="w-full md:w-1/2 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-tertiary/10 text-tertiary font-label-md text-xs border border-tertiary transform -rotate-2">Featured</span>
+<span class="text-xs font-label-md text-outline">Est. 5 min read</span>
+</div>
+<h4 class="font-headline-md text-on-surface mb-2">Sumi-e Mastery</h4>
+<p class="font-body-md text-on-surface-variant">The art of capturing the spirit of the subject in ink, rather than merely its physical appearance.</p>
+</div>
+<div class="mt-4 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-primary-container border-2 border-surface flex items-center justify-center text-xs font-bold shadow-sm">A</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container border-2 border-surface flex items-center justify-center text-xs font-bold shadow-sm">K</div>
+</div>
+<button class="btn-paper bg-primary text-on-primary px-4 py-2 font-label-md shadow-paper-1 flex items-center gap-1">
+                                    Study <span class="material-symbols-outlined text-sm">menu_book</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Scroll 3 -->
+<div class="bg-surface rounded-sm p-6 shadow-paper-1 border border-[#5D4037] relative paper-fold-top-right transition-transform hover:-translate-y-1 hover:shadow-paper-2 duration-[steps(4)] md:col-start-2">
+<div class="absolute top-0 left-0 w-full h-2 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZjRmMWU4IiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8cGF0aCBkPSJNMCAwbDhfOHY4aC04eiIgZmlsbD0iIzVENDAzNyIgZmlsbC1vcGFjaXR5PSIwLjI1Ii8+Cjwvc3ZnPg==')] opacity-20"></div>
+<div class="w-full h-32 bg-secondary/5 mb-4 border border-[#5D4037]/20 flex items-center justify-center shadow-[inset_0_2px_4px_rgba(0,0,0,0.05)]">
+<span class="material-symbols-outlined text-secondary text-5xl opacity-50" style="font-variation-settings: 'FILL' 1;">swords</span>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-on-surface">Daily Duel</h4>
+<span class="w-2 h-2 bg-tertiary rounded-full animate-pulse"></span>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-2 mb-4">Test your knowledge of the Bushido code against a fellow scholar.</p>
+<button class="btn-paper w-full py-2 bg-tertiary text-on-tertiary font-label-md uppercase shadow-paper-1 border border-[#5D4037]">Engage</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline shadow-[0px_-4px_0px_0px_rgba(33,42,62,0.03)] pb-safe">
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim scale-110" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label text-label-md font-semibold uppercase tracking-widest text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1">search</span>
+<span class="font-label text-label-md font-semibold uppercase tracking-widest text-[10px]">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1">swords</span>
+<span class="font-label text-label-md font-semibold uppercase tracking-widest text-[10px]">Duels</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label text-label-md font-semibold uppercase tracking-widest text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple script to handle safe area inset for mobile browsers
+        document.documentElement.style.setProperty('--sat', 'env(safe-area-inset-top)');
+        document.documentElement.style.setProperty('--sab', 'env(safe-area-inset-bottom)');
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
+            .pt-safe { padding-top: max(env(safe-area-inset-top), 16px); }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body></html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curio - User Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "secondary-container": "#959efd",
+                        "primary": "#5f5f58",
+                        "outline-variant": "#c9c6bd",
+                        "on-surface-variant": "#474740",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "on-primary-container": "#6f6d66",
+                        "on-tertiary-fixed-variant": "#930010",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#2c160e",
+                        "primary-fixed": "#e5e2da",
+                        "on-secondary-fixed": "#000767",
+                        "surface-container-highest": "#ffdbd0",
+                        "primary-fixed-dim": "#c9c6be",
+                        "surface-bright": "#fff8f6",
+                        "on-primary-fixed": "#1c1c17",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#442a22",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#ffdbd0",
+                        "on-tertiary-fixed": "#410003",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#ffedeb",
+                        "surface-container": "#ffe9e3",
+                        "inverse-primary": "#c9c6be",
+                        "secondary": "#4c56af",
+                        "on-primary": "#ffffff",
+                        "background": "#fff8f6",
+                        "tertiary": "#ba1a20",
+                        "on-tertiary-container": "#cf2c2d",
+                        "on-secondary-container": "#27308a",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "surface-dim": "#fbd1c4",
+                        "outline": "#78776f",
+                        "surface-container-high": "#ffe2da",
+                        "secondary-fixed": "#e0e0ff",
+                        "primary-container": "#f4f1e8",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#5f5f58",
+                        "on-surface": "#2c160e",
+                        "surface-container-low": "#fff1ed",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#ffede8",
+                        "on-primary-fixed-variant": "#474741",
+                        "surface": "#fff8f6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "xl": "48px",
+                        "gutter": "20px",
+                        "unit": "4px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Bricolage Grotesque"],
+                        "label-md": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "headline-sm": ["Bricolage Grotesque"],
+                        "body-lg": ["Bricolage Grotesque"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "display-lg-mobile": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F4F1E8;
+            /* Matte fiber grain texture overlay */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        /* Origami Skeuomorphic Styles */
+        .origami-shadow-1 {
+            box-shadow: 2px 2px 4px 0px rgba(93, 64, 55, 0.15);
+        }
+        .origami-shadow-2 {
+            box-shadow: 4px 8px 12px 0px rgba(93, 64, 55, 0.15);
+        }
+        
+        .origami-card {
+            background-color: #F4F1E8;
+            border: 1px solid #5D4037;
+            position: relative;
+        }
+        
+        .origami-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .origami-button {
+            background-color: #F4F1E8;
+            border: 1px solid #5D4037;
+            box-shadow: 2px 2px 4px 0px rgba(93, 64, 55, 0.15);
+            transition: all 0.15s steps(5);
+        }
+        
+        .origami-button:hover {
+            box-shadow: 4px 8px 12px 0px rgba(93, 64, 55, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .origami-button:active {
+            box-shadow: none;
+            transform: translate(2px, 2px);
+        }
+        
+        .crease-divider {
+            height: 2px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(255,255,255,0.8) 100%);
+            border: none;
+            margin: 16px 0;
+        }
+
+        .diagonal-fold-top-right {
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+        }
+        
+        .diagonal-fold-bottom-left {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+        }
+
+        /* Fluid Shadowbox Layout Container */
+        .shadowbox-container {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background min-h-screen flex flex-col md:flex-row antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar (Mobile Only) -->
+<header class="w-full top-0 sticky bg-primary-container dark:bg-surface-container-highest border-b border-outline-variant shadow-[0_1px_0_0_rgba(71,71,64,0.1)] shadow-sm flex justify-between items-center px-margin-mobile py-sm md:hidden z-40">
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-primary-fixed-dim/20 active:translate-y-0.5 active:shadow-none transition-transform steps(5) p-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary dark:text-primary-fixed tracking-tight font-bold">Curio</h1>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden origami-card origami-shadow-1">
+<img alt="Samurai warrior profile" class="w-full h-full object-cover" data-alt="A stylized 3D low-poly papercraft origami avatar of a Samurai warrior profile. Constructed from matte layered cardstock in warm earthy tones, deep reds, and slate greys. The avatar faces right against a plain, warm off-white background. The lighting highlights sharp, precise geometric folds and creates realistic drop shadows between the paper layers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp-I3t4V3z5SCzyxeLKgg3Mvbkyth_2sCMyQa6tAAM-vLPEaupWsZ5XJskGNYA0SoggqG_As_BdGvKaCLSC4Jr-6zEZpiQ6pj8yWfnS7_0JnnRJPPaD5qP8GokPd4-3ywjBsrt_9YGnOW3mPzCIeGF9_OmRVx5gXEVkdYD50Jdenf0-vzr0hOvfOP6E3U8UIorIWMER0DR_9iptvMSqjWHX-bGoRiRzimX_YytZhE6E35A9V-LaJNEiSCv7OE0iqGt5-YgHrKRphEh"/>
+</div>
+</header>
+<!-- NavigationDrawer (Desktop Only) -->
+<nav class="hidden md:flex flex-col h-screen sticky top-0 w-80 rounded-r-xl bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant shadow-2xl p-lg z-40 shrink-0">
+<div class="flex items-center gap-4 mb-xl">
+<div class="w-16 h-16 rounded-full bg-surface-container-high overflow-hidden origami-card origami-shadow-1 shrink-0">
+<img alt="User papercraft avatar" class="w-full h-full object-cover" data-alt="A detailed 3D low-poly papercraft origami avatar of Ryu Hayabusa, a scholar-warrior. Constructed from meticulously folded matte cardstock in deep navy, crimson, and pale parchment tones. The avatar is framed closely in a circle against a soft, high-key warm lighting background, emphasizing tactile paper texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj0m72Y4Hmfz0JjMvkPE-TXPspkus8wrmgWLqjG6OLR-y9OpDJ1vDhRnte_zfx2_ZjTOxlRcSb_3PCksLxyfR9_IH2EUOZV3JgcviGtGYlnJCd4dofOFAq4UQTMjvN08aeRlogJosUw1c8SGD9d1ZG0j-fzrAHpF7zEpjtEZlTpxxMkiToOd-oXkOp58oxVNJrEJdIl3dYYM2qjXeizSflG51O4G6pxg2bo3qnpU02AXKqYH61JZPCTlcunBlYoT2HtY-0d-2_pNVg"/>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Ryu Hayabusa</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Initiate Scholar</p>
+<span class="inline-block mt-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-md text-label-md text-xs origami-shadow-1">Level 12</span>
+</div>
+</div>
+<ul class="flex flex-col gap-2 flex-grow">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-fixed/30 active:translate-x-1 transition-transform duration-150 font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+                    My Journey
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-fixed/30 active:translate-x-1 transition-transform duration-150 font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">architecture</span>
+                    Techniques
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-fixed/30 active:translate-x-1 transition-transform duration-150 font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+                    History
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-tertiary font-bold bg-tertiary-container hover:bg-primary-fixed/30 active:translate-x-1 transition-transform duration-150 font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">shield</span>
+                    Bushido Code
+                </a>
+</li>
+</ul>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-fixed/30 active:translate-x-1 transition-transform duration-150 font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-grow p-margin-mobile md:p-margin-desktop shadowbox-container max-w-7xl mx-auto w-full pb-32 md:pb-margin-desktop">
+<!-- Hero Section: Avatar & Actions -->
+<section class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-xl relative">
+<div class="flex items-center gap-6 z-10">
+<!-- Large 3D Avatar Display -->
+<div class="w-32 h-32 md:w-48 md:h-48 rounded-xl origami-card origami-shadow-2 diagonal-fold-top-right overflow-hidden bg-surface relative group">
+<img alt="3D Origami Samurai Avatar" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A striking, full-body presentation of a 3D low-poly origami samurai character. The figure is dynamically posed, constructed from folded layered cardstock in rich textures. The lighting is dramatic, casting sharp, angular shadows within an abstract shadowbox frame. The aesthetic is digital origami, blending traditional Japanese motifs with modern geometric precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCblmvfTAjD8N0aPjAgF9ZhoNDtq6YnhJJulwlH1JJrdnsxUwpSPUdb1AsumjW-S-W67NBL9aWcVlN2uQRVdsJJkhNSLd2s6dS5TFdeU-5aT6jiY5UHfMptMaUEz5SNKinkeqVrYPZN3KZ0sNQ3xijZm01Ctrrdw3S1yX9xmb1FtCMq2gr0Aceq4tyvhQQVUAoBfEes2_P89Ag-CfOFg_zU2c-yR93c_fDQsk4kEyOKuDQX82Ui3NnhtkrHrZNcrSCldW8TizFegt0I"/>
+<!-- Subtle inner shadow to simulate inset paper -->
+<div class="absolute inset-0 shadow-[inset_2px_2px_8px_rgba(0,0,0,0.1)] pointer-events-none"></div>
+</div>
+<div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight mb-2">Ryu Hayabusa</h1>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant mb-4">Master of the Digital Fold</p>
+<div class="flex gap-3">
+<button class="origami-button font-label-md text-label-md px-6 py-2 rounded-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                            Edit Avatar
+                        </button>
+<button aria-label="Settings" class="origami-button font-label-md text-label-md px-4 py-2 rounded-lg text-on-background flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Floating Decorative Element behind Hero -->
+<div class="absolute right-0 top-0 w-64 h-64 bg-secondary-container/10 rounded-full blur-3xl -z-10 hidden md:block"></div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-xl">
+<!-- Stat Card 1 -->
+<div class="origami-card origami-shadow-1 p-6 rounded-xl diagonal-fold-bottom-left flex flex-col justify-between hover:origami-shadow-2 transition-shadow duration-300">
+<div class="flex items-start justify-between mb-4">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Total XP</h3>
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center border border-outline-variant origami-shadow-1">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+</div>
+<div>
+<p class="font-display-lg-mobile text-display-lg-mobile text-primary font-extrabold tracking-tight">12,450</p>
+<div class="crease-divider"></div>
+<p class="font-body-md text-body-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                        +450 this week
+                    </p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="origami-card origami-shadow-1 p-6 rounded-xl flex flex-col justify-between hover:origami-shadow-2 transition-shadow duration-300">
+<div class="flex items-start justify-between mb-4">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Current Streak</h3>
+<div class="w-8 h-8 rounded bg-tertiary-container flex items-center justify-center border border-outline-variant origami-shadow-1">
+<span class="material-symbols-outlined text-tertiary text-[20px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<div>
+<p class="font-display-lg-mobile text-display-lg-mobile text-tertiary font-extrabold tracking-tight">42 Days</p>
+<div class="crease-divider"></div>
+<p class="font-body-md text-body-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">military_tech</span>
+                        Master Scholar Rank
+                    </p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="origami-card origami-shadow-1 p-6 rounded-xl diagonal-fold-top-right flex flex-col justify-between hover:origami-shadow-2 transition-shadow duration-300">
+<div class="flex items-start justify-between mb-4">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Duels Won</h3>
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center border border-outline-variant origami-shadow-1">
+<span class="material-symbols-outlined text-on-secondary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">swords</span>
+</div>
+</div>
+<div>
+<p class="font-display-lg-mobile text-display-lg-mobile text-on-secondary-fixed-variant font-extrabold tracking-tight">89</p>
+<div class="crease-divider"></div>
+<p class="font-body-md text-body-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">emoji_events</span>
+                        Top 5% in Dojo
+                    </p>
+</div>
+</div>
+</section>
+<!-- Knowledge Tree Visualization -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">account_tree</span>
+                Knowledge Tree
+            </h2>
+<div class="origami-card origami-shadow-2 rounded-xl p-8 bg-surface-bright relative overflow-hidden min-h-[400px]">
+<!-- Ambient background decoration -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#5D4037 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8 h-full">
+<!-- Branch 1: History -->
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 bg-primary-container rounded-full origami-shadow-1 border-2 border-primary flex items-center justify-center z-20 mb-4 relative">
+<span class="material-symbols-outlined text-primary text-3xl">history_edu</span>
+<div class="absolute -bottom-2 bg-primary text-on-primary text-xs font-bold px-2 py-1 rounded shadow-sm">Lvl 8</div>
+</div>
+<div class="h-full w-2 bg-primary/20 rounded-full relative mb-4 flex-grow min-h-[100px]">
+<!-- Progress fill -->
+<div class="absolute bottom-0 w-full bg-primary rounded-full" style="height: 80%;"></div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary text-center">History</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-2 text-sm">Feudal Era Mastery</p>
+</div>
+<!-- Branch 2: Science -->
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 bg-secondary-container rounded-full origami-shadow-1 border-2 border-secondary flex items-center justify-center z-20 mb-4 relative">
+<span class="material-symbols-outlined text-secondary text-3xl">science</span>
+<div class="absolute -bottom-2 bg-secondary text-on-secondary text-xs font-bold px-2 py-1 rounded shadow-sm">Lvl 5</div>
+</div>
+<div class="h-full w-2 bg-secondary/20 rounded-full relative mb-4 flex-grow min-h-[100px]">
+<!-- Progress fill -->
+<div class="absolute bottom-0 w-full bg-secondary rounded-full" style="height: 50%;"></div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-secondary text-center">Science</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-2 text-sm">Alchemy Basics</p>
+</div>
+<!-- Branch 3: Art -->
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 bg-tertiary-container rounded-full origami-shadow-1 border-2 border-tertiary flex items-center justify-center z-20 mb-4 relative">
+<span class="material-symbols-outlined text-tertiary text-3xl">palette</span>
+<div class="absolute -bottom-2 bg-tertiary text-on-tertiary text-xs font-bold px-2 py-1 rounded shadow-sm">Lvl 3</div>
+</div>
+<div class="h-full w-2 bg-tertiary/20 rounded-full relative mb-4 flex-grow min-h-[100px]">
+<!-- Progress fill -->
+<div class="absolute bottom-0 w-full bg-tertiary rounded-full" style="height: 30%;"></div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-tertiary text-center">Art</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-2 text-sm">Origami Initiate</p>
+</div>
+</div>
+<!-- Ground line connecting branches -->
+<div class="absolute bottom-8 left-10 right-10 h-2 bg-outline-variant/30 rounded-full"></div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-primary-container dark:bg-surface-container-highest border-t border-outline-variant shadow-[0_-4px_12px_rgba(44,22,14,0.08)] shadow-lg flex justify-around items-center px-2 py-3 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 active:scale-95 transition-all duration-75 steps(4) font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">explore</span>
+            Path
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 active:scale-95 transition-all duration-75 steps(4) font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">menu_book</span>
+            Scrolls
+        </a>
+<a class="flex flex-col items-center justify-center flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-4 py-1 shadow-[2px_2px_0_0_rgba(0,7,103,0.2)] active:scale-95 transition-all duration-75 steps(4) font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" style="font-variation-settings: 'FILL' 1;">swords</span>
+            Dojo
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 active:scale-95 transition-all duration-75 steps(4) font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">military_tech</span>
+            Rank
+        </a>
+</nav>
+</body></html>

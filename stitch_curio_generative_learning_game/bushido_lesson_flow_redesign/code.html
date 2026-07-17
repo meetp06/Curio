@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZenCurio - Bushido Lesson Flow</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#c9c6be",
+                        "primary-container": "#f4f1e8",
+                        "on-primary-container": "#6f6d66",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#2c160e",
+                        "tertiary-container": "#ffedeb",
+                        "secondary": "#4c56af",
+                        "surface-container": "#ffe9e3",
+                        "secondary-fixed": "#e0e0ff",
+                        "outline-variant": "#c9c6bd",
+                        "on-tertiary-fixed-variant": "#930010",
+                        "on-surface-variant": "#474740",
+                        "inverse-surface": "#442a22",
+                        "surface": "#fff8f6",
+                        "surface-container-high": "#ffe2da",
+                        "surface-bright": "#fff8f6",
+                        "primary": "#5f5f58",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#fbd1c4",
+                        "on-secondary-container": "#27308a",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline": "#78776f",
+                        "inverse-on-surface": "#ffede8",
+                        "background": "#fff8f6",
+                        "on-tertiary-container": "#cf2c2d",
+                        "surface-container-highest": "#ffdbd0",
+                        "inverse-primary": "#c9c6be",
+                        "on-secondary-fixed": "#000767",
+                        "surface-container-low": "#fff1ed",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-primary-fixed": "#1c1c17",
+                        "on-tertiary-fixed": "#410003",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#474741",
+                        "surface-tint": "#5f5f58",
+                        "on-background": "#2c160e",
+                        "tertiary": "#ba1a20",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "surface-variant": "#ffdbd0",
+                        "primary-fixed": "#e5e2da",
+                        "tertiary-fixed": "#ffdad6",
+                        "secondary-container": "#959efd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "unit": "4px",
+                        "gutter": "20px",
+                        "xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Bricolage Grotesque"],
+                        "headline-sm": ["Bricolage Grotesque"],
+                        "body-lg": ["Bricolage Grotesque"],
+                        "label-md": ["Bricolage Grotesque"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "display-lg-mobile": ["Bricolage Grotesque"],
+                        "display-lg": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Digital Origami Custom Styles */
+        body {
+            background-color: #f4f1e8; /* primary-container */
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        /* Textured Paper Scroll */
+        .paper-scroll {
+            background-color: #fff8f6; /* surface */
+            box-shadow: 
+                -8px 8px 16px rgba(93, 64, 55, 0.15),
+                inset 1px 0 0 rgba(255, 255, 255, 0.8),
+                inset -1px 0 0 rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Vertical Grain Effect */
+        .vertical-grain::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.01) 2px,
+                rgba(0,0,0,0.01) 4px
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Dog-ear Fold */
+        .dog-ear {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(225deg, #f4f1e8 50%, #fff8f6 50%);
+            box-shadow: -2px 2px 4px rgba(93, 64, 55, 0.2);
+            z-index: 10;
+        }
+
+        /* Brush Ink Styling for Terms */
+        .ink-term {
+            font-weight: 800;
+            color: #2c160e; /* on-surface */
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0,15 Q25,5 50,15 T100,10' stroke='%232c160e' stroke-width='2' fill='none' stroke-linecap='round' opacity='0.3'/%3E%3C/svg%3E") no-repeat bottom;
+            background-size: 100% 40%;
+            padding: 0 4px;
+        }
+
+        /* Geometric Crimson Button */
+        .btn-origami {
+            background-color: #ba1a20; /* tertiary */
+            color: #ffffff;
+            position: relative;
+            box-shadow: 2px 4px 8px rgba(93, 64, 55, 0.25);
+            transition: all 0.2s steps(5);
+            border-radius: 0; /* Sharp edges */
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+        
+        .btn-origami::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 10px; height: 10px;
+            background: rgba(255,255,255,0.2);
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+        }
+        
+        .btn-origami::before {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 10px; height: 10px;
+            background: rgba(0,0,0,0.2);
+            clip-path: polygon(100% 100%, 0 100%, 0 0);
+        }
+
+        .btn-origami:active {
+            box-shadow: none;
+            transform: translate(2px, 2px);
+        }
+
+        /* Image Fringe */
+        .fringe-border {
+            position: relative;
+            padding: 8px;
+            background: #fff;
+            box-shadow: 1px 2px 6px rgba(0,0,0,0.1);
+        }
+        .fringe-border::after {
+            content: '';
+            position: absolute;
+            top: 2px; left: 2px; right: 2px; bottom: 2px;
+            border: 1px dashed rgba(93, 64, 55, 0.3);
+            pointer-events: none;
+        }
+
+        /* Crease Line */
+        .crease {
+            height: 2px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(255,255,255,0.8) 100%);
+            margin: 32px 0;
+        }
+
+        /* Ambient Shadows for structure */
+        .shadow-level-1 {
+            box-shadow: 2px 2px 4px rgba(93, 64, 55, 0.15);
+        }
+        .shadow-level-2 {
+            box-shadow: 8px 8px 12px rgba(93, 64, 55, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased min-h-screen flex flex-col pt-16 pb-20 relative">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-[0px_4px_0px_0px_rgba(33,42,62,0.05)] shadow-level-1">
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary-fixed hover:bg-surface-container-high transition-colors p-2 rounded-full active:translate-y-[2px] transition-transform duration-100">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline text-headline-md font-bold tracking-tight font-extrabold text-primary dark:text-primary-fixed tracking-tighter">ZenCurio</h1>
+</div>
+<div class="flex items-center">
+<span class="font-label text-label-md font-semibold tracking-widest text-secondary dark:text-secondary-fixed bg-surface-container py-1 px-3 rounded shadow-level-1">1,250 XP</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow container mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12 flex justify-center">
+<!-- The Paper Scroll -->
+<article class="paper-scroll vertical-grain w-full max-w-3xl p-6 md:p-12 relative shadow-level-2 mt-4 z-10">
+<!-- Dog-ear fold -->
+<div class="dog-ear"></div>
+<div class="relative z-10">
+<header class="mb-8">
+<span class="font-label text-label-md text-on-surface-variant uppercase tracking-widest mb-2 block">Lesson III</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-on-surface mb-4">The Discipline of Value</h2>
+<div class="crease"></div>
+</header>
+<section class="prose max-w-none space-y-6">
+<p class="font-body-lg text-on-surface-variant leading-relaxed">
+                        In the art of the trade, understanding the true nature of worth requires the patience of a craftsman. The concept of <span class="ink-term">Premium</span> is not merely a cost, but a reflection of anticipation and risk—the invisible weight held by the seller.
+                    </p>
+<!-- Fig 1.1 Image -->
+<figure class="my-8">
+<div class="fringe-border inline-block w-full">
+<img class="w-full h-auto object-cover" data-alt="A stylized digital origami illustration in a shadowbox style. An intricate samurai archer stands poised against a backdrop of sweeping, layered paper waves (resembling Hokusai's Great Wave) and a large crimson paper sun. The palette consists of cream, deep navy blue, and vibrant crimson. The lighting is soft and directional, casting distinct drop shadows to emphasize the 3D papercraft layering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMobeJbswKZX1y01DIzyubCcMTxa89ufE13R9FP7iZNyfgaRXJ-UT_sRfv_SKy_ixRqJFSmC66QKfl3rZ_nfvmrSvYU4-0GuU-C_TPVWw-NnSSuq92r7nBp6MYpuEdQV1xeGypfSkrfMAvZYyFJFFvpMgkznoK4ckGj5KBlnkPidhonhKOpNFP2XGR66sL_M3juNx7yrwte1ozYJLhn2gHwjqD4zKg73P2gHKHI8ZhpUV9aL3g8sdsHhm4O1vhDXFwztmbMeXr2_Jm"/>
+</div>
+<figcaption class="font-label text-label-md text-on-surface-variant mt-3 text-center">Fig 1.1: The tension of the draw mirrors the calculation of risk.</figcaption>
+</figure>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                        When one observes the market, the <span class="ink-term">Strike Price</span> acts as the focal point—the exact moment where intention meets execution. To strike too early is folly; to strike too late is hesitation. The warrior must align their strategy with this critical threshold.
+                    </p>
+<div class="bg-surface-container-low p-6 mt-8 shadow-level-1 relative border border-outline-variant">
+<!-- Subtle fold accent on quote box -->
+<div class="absolute -top-1 -left-1 w-2 h-2 bg-on-surface"></div>
+<p class="font-headline-sm text-on-surface italic">"Do not seek to conquer the market, but to master the space between the strike and the premium."</p>
+</div>
+</section>
+<div class="crease mt-12 mb-8"></div>
+<div class="flex justify-center mt-8">
+<button class="btn-origami font-label text-label-md uppercase tracking-widest px-8 py-4 flex items-center gap-2">
+                        Continue Journey
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+</main>
+<!-- BottomNavBar (Hidden on Desktop) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline shadow-[0px_-4px_0px_0px_rgba(33,42,62,0.03)] md:hidden shadow-level-1">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label text-label-md font-semibold uppercase tracking-widest text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim scale-110 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="search" data-weight="fill" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label text-label-md font-semibold uppercase tracking-widest text-[10px]">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="swords">swords</span>
+<span class="font-label text-label-md font-semibold uppercase tracking-widest text-[10px]">Duels</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label text-label-md font-semibold uppercase tracking-widest text-[10px]">Profile</span>
+</a>
+</nav>
+</body></html>

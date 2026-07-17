@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curio - Forge Your Mind</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#1c1c17",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb3ac",
+                      "on-primary-fixed-variant": "#474741",
+                      "tertiary-container": "#ffedeb",
+                      "on-surface": "#2c160e",
+                      "tertiary": "#ba1a20",
+                      "inverse-primary": "#c9c6be",
+                      "on-secondary-fixed-variant": "#343d96",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#fbd1c4",
+                      "surface": "#fff8f6",
+                      "secondary-fixed-dim": "#bdc2ff",
+                      "inverse-on-surface": "#ffede8",
+                      "tertiary-fixed": "#ffdad6",
+                      "outline": "#78776f",
+                      "on-surface-variant": "#474740",
+                      "on-primary-container": "#6f6d66",
+                      "surface-container": "#ffe9e3",
+                      "secondary-fixed": "#e0e0ff",
+                      "on-tertiary-fixed": "#410003",
+                      "primary-fixed-dim": "#c9c6be",
+                      "on-background": "#2c160e",
+                      "on-secondary-fixed": "#000767",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#f4f1e8",
+                      "surface-variant": "#ffdbd0",
+                      "surface-container-low": "#fff1ed",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#ffdbd0",
+                      "primary": "#5f5f58",
+                      "on-tertiary-fixed-variant": "#930010",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#5f5f58",
+                      "error": "#ba1a1a",
+                      "primary-fixed": "#e5e2da",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#c9c6bd",
+                      "background": "#fff8f6",
+                      "on-tertiary-container": "#cf2c2d",
+                      "secondary-container": "#959efd",
+                      "on-secondary-container": "#27308a",
+                      "surface-container-high": "#ffe2da",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#fff8f6",
+                      "inverse-surface": "#442a22",
+                      "secondary": "#4c56af"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "unit": "4px",
+                      "md": "16px",
+                      "margin-desktop": "64px",
+                      "lg": "24px",
+                      "gutter": "20px",
+                      "xl": "48px",
+                      "margin-mobile": "16px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "body-md": ["Bricolage Grotesque"],
+                      "headline-sm": ["Bricolage Grotesque"],
+                      "headline-md": ["Bricolage Grotesque"],
+                      "display-lg-mobile": ["Bricolage Grotesque"],
+                      "body-lg": ["Bricolage Grotesque"],
+                      "label-md": ["Bricolage Grotesque"],
+                      "display-lg": ["Bricolage Grotesque"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Digital Origami Styling Defaults */
+        body {
+            /* Simulated matte fiber grain using radial gradients mapped to background */
+            background-color: theme('colors.primary-container');
+            background-image: radial-gradient(circle at 50% 50%, rgba(93, 64, 55, 0.03) 0%, transparent 100%), 
+                              radial-gradient(circle at 10% 90%, rgba(93, 64, 55, 0.02) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Angular Cut-outs (Folded Corners) */
+        .origami-cut {
+            clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+        }
+        
+        .origami-cut-sm {
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        }
+
+        /* Skeuomorphic Shadows - Tinted to paper warmth */
+        .shadow-level-1 {
+            box-shadow: 2px 2px 6px rgba(44, 22, 14, 0.12), -1px -1px 2px rgba(255,255,255,0.4) inset;
+        }
+        
+        .shadow-level-2 {
+            box-shadow: 6px 6px 16px rgba(44, 22, 14, 0.15), -1px -1px 3px rgba(255,255,255,0.5) inset;
+        }
+        
+        .shadow-pressed {
+            box-shadow: 0px 0px 0px rgba(44, 22, 14, 0), 1px 1px 4px rgba(44, 22, 14, 0.2) inset;
+            transform: translate(2px, 2px);
+        }
+
+        /* Button Transitions */
+        .btn-origami {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-origami:hover {
+            transform: translate(-1px, -1px);
+        }
+
+        /* Inner fold crease highlight/shadow */
+        .fold-crease {
+            border-top: 1px solid rgba(255,255,255,0.6);
+            border-bottom: 1px solid rgba(44,22,14,0.05);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Decorative background elements (Shadowbox Depth) -->
+<div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-[10%] -right-[10%] w-[50vw] h-[50vw] bg-surface-container rounded-full opacity-50 blur-3xl"></div>
+<div class="absolute -bottom-[10%] -left-[10%] w-[60vw] h-[60vw] bg-surface-variant rounded-full opacity-40 blur-3xl"></div>
+<!-- Subtle angular background folds -->
+<div class="absolute top-0 left-0 w-full h-full pointer-events-none" style="background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 40%, rgba(44,22,14,0.02) 100%); mix-blend-mode: multiply;"></div>
+</div>
+<!-- Main Content Canvas (Linear/Transactional - No Nav Shell) -->
+<main class="w-full max-w-md mx-auto px-margin-mobile py-xl md:py-margin-desktop relative z-10 flex flex-col h-full min-h-screen justify-between">
+<!-- Top Section: Illustration & Shadowbox -->
+<div class="flex-1 flex flex-col items-center justify-center mt-lg mb-xl">
+<!-- Shadowbox Frame for Image -->
+<div class="relative w-full aspect-square max-w-[320px] mx-auto origami-cut shadow-level-2 bg-surface p-2 fold-crease">
+<div class="w-full h-full origami-cut bg-primary-fixed-dim relative overflow-hidden flex items-center justify-center">
+<!-- Specific requested placeholder image -->
+<img alt="3D papercraft illustration of a Samurai Archer drawn back against a massive crimson sun and blue stylized rolling waves" class="object-cover w-full h-full scale-105" src="https://lh3.googleusercontent.com/aida/AP1WRLtxiWOGNUHdcnzneHrFQWdyamBlgg5DQc89Rp5AUhPW5ZwvFRZfzHOKC6nvKcLECUbNgGJ25WPg4njR13lljT2g9PAKinnQWNw6tYer00Q2m-XIepJbjMUtbbTJo6Hy0A3Oo3f-WvyMc1d6ST8JL1HKWeiasmaBXzwG98uyFg3aC89SJFmygKFJXIiqzSdjDHeZZMRCc6KuRFvSnYDzUxBOBq7R_AVgTO3L8NabEIAHOzZs0i_4XxNzxC2p"/>
+<!-- Inner shadow overlay to enhance depth -->
+<div class="absolute inset-0 shadow-[inset_0_4px_12px_rgba(44,22,14,0.2)] pointer-events-none"></div>
+</div>
+<!-- Frame decorative corner -->
+<div class="absolute top-0 left-0 w-4 h-4 bg-primary-container z-20" style="clip-path: polygon(0 0, 100% 0, 0 100%);"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-primary-container z-20" style="clip-path: polygon(100% 100%, 100% 0, 0 100%);"></div>
+</div>
+</div>
+<!-- Bottom Section: Copy & Actions -->
+<div class="flex flex-col items-center text-center space-y-lg pb-xl">
+<div class="space-y-sm relative">
+<!-- Decorative element behind headline -->
+<div class="absolute -top-4 -left-4 w-12 h-12 bg-tertiary-container origami-cut-sm opacity-40 -z-10 rotate-12"></div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-on-surface">
+                    Forge Your Mind
+                </h1>
+<!-- Social Proof Tag - Styled as a small paper strip -->
+<div class="inline-flex items-center space-x-2 bg-surface-container-high px-4 py-1.5 origami-cut-sm shadow-level-1 mt-4">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-md text-on-surface-variant">Join 5M+ Scholars</span>
+</div>
+</div>
+<!-- Stacked Paper Action Buttons -->
+<div class="w-full space-y-4 pt-md">
+<!-- Primary Action (Sign Up) -->
+<button class="btn-origami group relative w-full block">
+<!-- The shadow layer (simulating thickness) -->
+<div class="absolute inset-0 bg-on-tertiary-fixed-variant origami-cut translate-y-[4px] translate-x-[2px] transition-transform group-active:translate-y-0 group-active:translate-x-0"></div>
+<!-- The surface layer -->
+<div class="relative w-full bg-tertiary text-on-tertiary py-4 px-6 origami-cut flex items-center justify-center space-x-2 shadow-level-1 group-active:shadow-pressed group-active:translate-y-[4px] group-active:translate-x-[2px] fold-crease">
+<span class="font-label-md text-base tracking-wide uppercase">Begin Your Journey</span>
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+</div>
+</button>
+<!-- Secondary Action (Log In) -->
+<button class="btn-origami group relative w-full block mt-4">
+<!-- The shadow layer -->
+<div class="absolute inset-0 bg-on-secondary-fixed origami-cut translate-y-[4px] translate-x-[2px] transition-transform group-active:translate-y-0 group-active:translate-x-0"></div>
+<!-- The surface layer -->
+<div class="relative w-full bg-on-secondary-container text-on-secondary py-4 px-6 origami-cut flex items-center justify-center space-x-2 shadow-level-1 group-active:shadow-pressed group-active:translate-y-[4px] group-active:translate-x-[2px] fold-crease">
+<span class="font-label-md text-base tracking-wide uppercase">Return to Dojo</span>
+</div>
+</button>
+</div>
+<!-- Subtle tertiary links -->
+<div class="pt-sm flex space-x-4">
+<a class="font-body-md text-sm text-on-surface-variant hover:text-tertiary transition-colors border-b border-transparent hover:border-tertiary pb-0.5" href="#">Guest Access</a>
+<span class="text-outline-variant">•</span>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-tertiary transition-colors border-b border-transparent hover:border-tertiary pb-0.5" href="#">Restore Scroll</a>
+</div>
+</div>
+</main>
+</body></html>

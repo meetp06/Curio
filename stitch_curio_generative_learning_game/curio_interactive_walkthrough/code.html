@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Digital Origami Texture & Depth Effects */
+        .paper-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+            background-blend-mode: multiply;
+        }
+
+        .paper-fold-diagonal {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .shadowbox-layer-0 { background-color: #F4F1E8; }
+        
+        .shadowbox-layer-1 {
+            box-shadow: 2px 4px 8px rgba(93, 64, 55, 0.15);
+            border: 1px solid #c9c6bd;
+        }
+
+        .shadowbox-layer-2 {
+            box-shadow: 8px 12px 24px rgba(93, 64, 55, 0.2);
+            border: 1px solid #78776f;
+        }
+
+        .origami-button-active:active {
+            transform: translate(2px, 2px);
+            box-shadow: none !important;
+        }
+
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .carousel-container::-webkit-scrollbar { display: none; }
+        .carousel-item { 
+            scroll-snap-align: center;
+            transition: transform 0.5s ease-out;
+        }
+
+        @keyframes stop-motion-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(-1deg); }
+            75% { transform: translateY(4px) rotate(1deg); }
+        }
+        .animate-stop-motion {
+            animation: stop-motion-float 5s ease-in-out infinite;
+        }
+
+        .crease-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(93, 64, 55, 0.2), transparent);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#442a22",
+                        "surface-container-low": "#fff1ed",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "primary-container": "#f4f1e8",
+                        "surface-container-highest": "#ffdbd0",
+                        "on-secondary-fixed": "#000767",
+                        "surface-tint": "#5f5f58",
+                        "on-surface": "#2c160e",
+                        "on-tertiary-container": "#cf2c2d",
+                        "secondary-fixed": "#e0e0ff",
+                        "primary-fixed-dim": "#c9c6be",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#ffede8",
+                        "surface-variant": "#ffdbd0",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#6f6d66",
+                        "secondary-container": "#959efd",
+                        "primary-fixed": "#e5e2da",
+                        "on-secondary-container": "#27308a",
+                        "surface": "#fff8f6",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#930010",
+                        "inverse-primary": "#c9c6be",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#410003",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "surface-container-high": "#ffe2da",
+                        "outline-variant": "#c9c6bd",
+                        "tertiary-container": "#ffedeb",
+                        "on-background": "#2c160e",
+                        "surface-dim": "#fbd1c4",
+                        "on-primary-fixed-variant": "#474741",
+                        "on-primary-fixed": "#1c1c17",
+                        "error-container": "#ffdad6",
+                        "secondary": "#4c56af",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdad6",
+                        "surface-bright": "#fff8f6",
+                        "background": "#fff8f6",
+                        "tertiary": "#ba1a20",
+                        "surface-container": "#ffe9e3",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#78776f",
+                        "on-surface-variant": "#474740",
+                        "primary": "#5f5f58"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "gutter": "20px",
+                        "xl": "48px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Bricolage Grotesque"],
+                        "display-lg-mobile": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "label-md": ["Bricolage Grotesque"],
+                        "body-lg": ["Bricolage Grotesque"],
+                        "display-lg": ["Bricolage Grotesque"],
+                        "headline-sm": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background paper-texture text-on-surface min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation Anchor -->
+<header class="w-full top-0 sticky z-40 bg-primary-container border-b border-outline-variant shadow-sm flex justify-between items-center px-margin-mobile py-sm md:px-margin-desktop">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-2xl cursor-pointer">menu</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">Curio</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center border border-outline overflow-hidden shadowbox-layer-1">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADWw0skayX9ZwPnSqpBdVuv08eK2_nj6ORxGsGyy9EKcHPxfFlx7-VMJ3hg5TdYO6bO96uz-Gy9T1yiAAV6TUl9jUNSH8E1UTBnDVpm9LLgavHRdUxaQgcL8aP0P7b4FYKnJSBQ9FApfqxZSXcIgGfVzduvU-jkHVTpLxz717kN1ZDCYVL-NJVuwECYZ7gfdf3IHoDuPLd082DOH5cuX-zLALqsr8uOJB1opFqPHJNObHnbSr2cH8vFwRiMZP5Q65iwymWxazDzO7o"/>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center py-xl relative">
+<!-- Section Header -->
+<div class="text-center px-margin-mobile mb-lg max-w-2xl">
+<h2 class="font-display-lg text-display-lg text-primary mb-sm">Master the Scroll</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Step onto the path of the scholar-warrior. Curio transforms ancient wisdom into papercraft mastery.</p>
+</div>
+<!-- Horizontal Carousel -->
+<div class="carousel-container w-full flex overflow-x-auto gap-xl px-margin-mobile md:px-64 pb-12 items-start" id="carousel">
+<!-- Slide 1: The Dojo -->
+<div class="carousel-item flex-shrink-0 w-[calc(100vw-32px)] md:w-[480px]">
+<div class="animate-stop-motion">
+<div class="bg-surface-container-lowest shadowbox-layer-2 rounded-xl overflow-hidden p-6 relative">
+<div class="absolute top-0 right-0 w-16 h-16 bg-tertiary-container flex items-start justify-end p-2" style="clip-path: polygon(0 0, 100% 0, 100% 100%);">
+<span class="material-symbols-outlined text-tertiary">military_tech</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">The Dojo</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-md p-3 bg-primary-container rounded shadowbox-layer-1">
+<span class="font-bold text-tertiary">01</span>
+<div class="w-8 h-8 rounded-full bg-secondary"></div>
+<div class="flex-grow font-label-md text-label-md">Musashi M.</div>
+<div class="font-bold">2,450 XP</div>
+</div>
+<div class="flex items-center gap-md p-3 bg-white/50 rounded border border-outline-variant opacity-80">
+<span class="font-bold text-on-surface-variant">02</span>
+<div class="w-8 h-8 rounded-full bg-outline"></div>
+<div class="flex-grow font-label-md text-label-md">Tomoe G.</div>
+<div class="font-bold">2,120 XP</div>
+</div>
+<div class="crease-line"></div>
+<div class="flex justify-center">
+<span class="text-xs text-on-surface-variant font-label-md">VIEW FULL RANKINGS</span>
+</div>
+</div>
+</div>
+<p class="text-center mt-md font-bold text-primary">The Dojo: Competitive Spirit</p>
+</div>
+</div>
+<!-- Slide 2: Guided Mastery -->
+<div class="carousel-item flex-shrink-0 w-[calc(100vw-32px)] md:w-[480px]">
+<div class="animate-stop-motion" style="animation-delay: -0.5s;">
+<div class="bg-surface-container-lowest shadowbox-layer-2 rounded-xl overflow-hidden p-0 relative">
+<div class="h-48 bg-secondary-container p-6 flex flex-col justify-end paper-fold-diagonal">
+<h3 class="font-headline-md text-headline-md text-on-secondary-container">Guided Mastery</h3>
+</div>
+<div class="p-6 space-y-md">
+<div class="flex items-start gap-md">
+<div class="w-8 h-8 flex-shrink-0 bg-primary text-white rounded flex items-center justify-center font-bold">1</div>
+<p class="font-body-md text-body-md">Observe the structural geometry of the Sun Tzu scrolls.</p>
+</div>
+<div class="flex items-start gap-md opacity-60">
+<div class="w-8 h-8 flex-shrink-0 bg-outline text-white rounded flex items-center justify-center font-bold">2</div>
+<p class="font-body-md text-body-md">Fold the concepts into practical application exercises.</p>
+</div>
+<button class="w-full bg-tertiary text-on-tertiary font-label-md py-md rounded shadowbox-layer-1 origami-button-active transition-all">
+                                RESUME LESSON
+                            </button>
+</div>
+</div>
+<p class="text-center mt-md font-bold text-primary">Guided Mastery: Step-by-Step</p>
+</div>
+</div>
+<!-- Slide 3: Knowledge Tree -->
+<div class="carousel-item flex-shrink-0 w-[calc(100vw-32px)] md:w-[480px]">
+<div class="animate-stop-motion" style="animation-delay: -1s;">
+<div class="bg-surface-container-lowest shadowbox-layer-2 rounded-xl overflow-hidden p-6 flex flex-col items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md w-full">Knowledge Tree</h3>
+<div class="w-full h-48 relative flex items-center justify-center">
+<div class="absolute w-32 h-32 border-4 border-primary rounded-full flex items-center justify-center">
+<div class="w-24 h-24 border-2 border-dashed border-outline-variant rounded-full animate-spin duration-[20s] linear"></div>
+<span class="material-symbols-outlined text-tertiary text-5xl">auto_stories</span>
+</div>
+<div class="absolute top-4 left-12 w-8 h-8 bg-secondary text-white rounded shadowbox-layer-1 flex items-center justify-center"><span class="text-[10px]">STR</span></div>
+<div class="absolute bottom-4 right-12 w-8 h-8 bg-tertiary text-white rounded shadowbox-layer-1 flex items-center justify-center"><span class="text-[10px]">WIS</span></div>
+</div>
+<div class="mt-md w-full">
+<div class="flex justify-between font-label-md mb-2">
+<span>MASTER LEVEL</span>
+<span>12</span>
+</div>
+<div class="w-full h-2 bg-primary-container rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+</div>
+</div>
+<p class="text-center mt-md font-bold text-primary">Knowledge Tree: Growth</p>
+</div>
+</div>
+</div>
+<!-- Carousel Indicators -->
+<div class="flex gap-md mb-xl" id="indicators">
+<div class="w-3 h-3 bg-primary rounded-full shadow-inner transition-colors duration-300"></div>
+<div class="w-3 h-3 bg-outline-variant rounded-full transition-colors duration-300"></div>
+<div class="w-3 h-3 bg-outline-variant rounded-full transition-colors duration-300"></div>
+</div>
+</main>
+<!-- Persistent Floating Action Button -->
+<div class="fixed bottom-margin-mobile left-0 w-full flex justify-center px-margin-mobile z-50 md:bottom-lg pointer-events-none">
+<button class="pointer-events-auto bg-primary text-on-primary px-xl py-md rounded-full shadowbox-layer-2 flex items-center gap-md origami-button-active hover:bg-on-surface-variant transition-colors group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">shield</span>
+<span class="font-label-md text-label-md">SIGN UP TO SAVE PROGRESS</span>
+</button>
+</div>
+<!-- Background Decorative Elements -->
+<div class="fixed top-24 left-12 opacity-20 pointer-events-none -z-10 animate-stop-motion">
+<span class="material-symbols-outlined text-[120px] text-outline">cloud</span>
+</div>
+<div class="fixed bottom-24 right-12 opacity-10 pointer-events-none -z-10 animate-stop-motion" style="animation-delay: -2s;">
+<span class="material-symbols-outlined text-[180px] text-primary">waves</span>
+</div>
+<script>
+        const carousel = document.getElementById('carousel');
+        const dots = document.querySelectorAll('#indicators div');
+        const items = document.querySelectorAll('.carousel-item');
+        
+        const updateCarousel = () => {
+            const scrollLeft = carousel.scrollLeft;
+            const itemWidth = items[0].offsetWidth + 48; // width + gap
+            const activeIndex = Math.round(scrollLeft / itemWidth);
+            
+            dots.forEach((dot, index) => {
+                if(index === activeIndex) {
+                    dot.classList.remove('bg-outline-variant');
+                    dot.classList.add('bg-primary');
+                    if (items[index]) items[index].style.transform = 'scale(1)';
+                } else {
+                    dot.classList.add('bg-outline-variant');
+                    dot.classList.remove('bg-primary');
+                    if (items[index]) items[index].style.transform = 'scale(0.95)';
+                }
+            });
+        };
+
+        carousel.addEventListener('scroll', updateCarousel);
+        // Initial state
+        updateCarousel();
+    </script>
+</body></html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curio Studio - Avatar Creator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#ffede8",
+            "on-primary-fixed-variant": "#474741",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#442a22",
+            "on-secondary": "#ffffff",
+            "on-surface": "#2c160e",
+            "surface-variant": "#ffdbd0",
+            "outline-variant": "#c9c6bd",
+            "outline": "#78776f",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#5f5f58",
+            "on-primary-container": "#6f6d66",
+            "on-secondary-fixed-variant": "#343d96",
+            "error": "#ba1a1a",
+            "tertiary": "#ba1a20",
+            "error-container": "#ffdad6",
+            "surface-container": "#ffe9e3",
+            "secondary": "#4c56af",
+            "surface-bright": "#fff8f6",
+            "surface": "#fff8f6",
+            "surface-tint": "#5f5f58",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#410003",
+            "surface-container-high": "#ffe2da",
+            "on-secondary-fixed": "#000767",
+            "secondary-container": "#959efd",
+            "primary-fixed-dim": "#c9c6be",
+            "secondary-fixed-dim": "#bdc2ff",
+            "on-tertiary-container": "#cf2c2d",
+            "primary-fixed": "#e5e2da",
+            "primary-container": "#f4f1e8",
+            "on-surface-variant": "#474740",
+            "surface-dim": "#fbd1c4",
+            "secondary-fixed": "#e0e0ff",
+            "on-secondary-container": "#27308a",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#930010",
+            "tertiary-fixed": "#ffdad6",
+            "on-background": "#2c160e",
+            "background": "#fff8f6",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#1c1c17",
+            "surface-container-low": "#fff1ed",
+            "tertiary-fixed-dim": "#ffb3ac",
+            "inverse-primary": "#c9c6be",
+            "surface-container-highest": "#ffdbd0",
+            "tertiary-container": "#ffedeb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "md": "16px",
+            "margin-mobile": "16px",
+            "margin-desktop": "64px",
+            "gutter": "20px",
+            "sm": "8px",
+            "xs": "4px",
+            "xl": "48px",
+            "lg": "24px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "label-md": ["Bricolage Grotesque"],
+            "headline-sm": ["Bricolage Grotesque"],
+            "body-md": ["Bricolage Grotesque"],
+            "display-lg": ["Bricolage Grotesque"],
+            "body-lg": ["Bricolage Grotesque"],
+            "display-lg-mobile": ["Bricolage Grotesque"],
+            "headline-md": ["Bricolage Grotesque"]
+          },
+          "fontSize": {
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    
+    .paper-texture {
+      background-image: url("https://www.transparenttextures.com/patterns/fiber-paper.png");
+      background-blend-mode: multiply;
+    }
+
+    .diagonal-fold-top {
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+    }
+
+    .diagonal-fold-bottom {
+      clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .shadowbox-layer-1 {
+      box-shadow: 2px 2px 0px 0px rgba(93, 64, 55, 0.15);
+    }
+
+    .shadowbox-layer-2 {
+      box-shadow: 8px 8px 12px rgba(93, 64, 55, 0.15);
+    }
+
+    .inset-cutout {
+      box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1), inset -1px -1px 2px rgba(255,255,255,0.5);
+    }
+
+    .origami-transition {
+      transition-timing-function: steps(5);
+      transition-duration: 300ms;
+    }
+
+    /* Custom Range Slider Styling */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 4px;
+      background: #78776f;
+      border-radius: 0;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 12px;
+      background: #5d4037;
+      margin-top: -8px;
+      border: 1px solid #2c160e;
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface paper-texture min-h-screen flex flex-col overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile py-sm w-full sticky top-0 z-50 bg-surface shadow-[2px_2px_0px_0px_rgba(93,64,55,0.15)] border-b border-outline-variant">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-tertiary-container transition-transform duration-75 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary uppercase tracking-tighter">Curio Studio</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-tertiary-container transition-transform duration-75 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+<span class="material-symbols-outlined text-primary" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="flex-grow flex flex-col items-center pb-32">
+<!-- Central Avatar Visual -->
+<section class="relative w-full max-w-4xl px-margin-mobile pt-lg flex flex-col items-center justify-center overflow-hidden">
+<!-- Shadowbox container for the avatar -->
+<div class="relative w-full aspect-square md:aspect-video flex items-center justify-center bg-surface-container-low rounded-xl border border-outline-variant shadowbox-layer-1 overflow-hidden">
+<!-- Digital Origami Samurai Asset -->
+<div class="relative z-10 w-full h-full flex items-center justify-center p-md">
+<img alt="Digital Origami Samurai" class="h-full w-auto object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.15)] origami-transition hover:scale-105 cursor-pointer" src="https://lh3.googleusercontent.com/aida/AP1WRLtGfNLcHscx_g0kvOOpSSXfFH3G1m-6h4vf4Ovle6lcCOhcigaRyBAD7X4LtlML_aO5JRmL9lpoXaw0AvVvAYziIWcrN3heethJRYPhDC8BHNIyZkM1Y3YYTdz7OKPs0EupaOPtTUfXOzLM2T2I-fcaniIwdZXzufoFZxxB9_U4WIXSzsX7yvTvG3ZQDj3BlIBkbWkNcSVi0bCEDDNXM6ugLCnplwoQwYxHK5dkqMHkUJcbpTelFKJMWks"/>
+</div>
+<!-- Background accents -->
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<div class="absolute top-10 left-10 w-32 h-32 bg-primary rotate-12 shadowbox-layer-1"></div>
+<div class="absolute bottom-20 right-10 w-48 h-12 bg-tertiary -rotate-6 shadowbox-layer-1"></div>
+<div class="absolute top-1/2 left-1/4 w-1 h-32 bg-outline-variant rotate-45"></div>
+</div>
+</div>
+<!-- Label -->
+<div class="mt-sm bg-surface-container px-lg py-xs border border-outline-variant shadowbox-layer-1 flex items-center gap-xs">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-widest">Model 029: Samurai</span>
+<span class="material-symbols-outlined text-primary scale-75" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</section>
+<!-- Customization Tools Area -->
+<section class="w-full max-w-3xl px-margin-mobile mt-xl space-y-xl">
+<!-- Texture Sliders -->
+<div class="space-y-lg">
+<h3 class="font-headline-sm text-headline-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="architecture">architecture</span>
+          Construction Details
+        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant">FOLD SHARPNESS</label>
+<span class="font-label-md text-label-md text-primary">85%</span>
+</div>
+<div class="bg-surface-container-highest p-sm border border-outline-variant inset-cutout">
+<input class="w-full" max="100" min="0" type="range" value="85"/>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant">PAPER WEIGHT</label>
+<span class="font-label-md text-label-md text-primary">240 GSM</span>
+</div>
+<div class="bg-surface-container-highest p-sm border border-outline-variant inset-cutout">
+<input class="w-full" max="400" min="80" type="range" value="240"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Pattern Carousel -->
+<div class="space-y-lg">
+<h3 class="font-headline-sm text-headline-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="texture">texture</span>
+          Surface Patterns
+        </h3>
+<div class="flex gap-md overflow-x-auto pb-4 no-scrollbar -mx-margin-mobile px-margin-mobile">
+<!-- Washi -->
+<button class="flex-shrink-0 group flex flex-col items-center gap-sm">
+<div class="w-20 h-20 bg-surface-container shadowbox-layer-1 border-2 border-primary overflow-hidden transition-transform duration-75 active:translate-y-1">
+<div class="w-full h-full bg-cover" data-alt="A close-up high resolution macro photo of traditional Japanese washi paper texture with delicate wood fibers and subtle off-white natural tones. The texture is grainy, organic, and tactile, reflecting a premium hand-crafted aesthetic. Soft ambient lighting highlights the physical depth of the paper surface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBqrDDE3laU_rd9x5ZojWyBgry52MJFR0aEQt3cALnJ8qonTJ31oHrpeahmLdJ9Sy2-k5mGTqIVG4hw-6bpHrDCmlaN7LV41aRgkK4wKpkD_Od3WWyvZ2nOxCT1k_u1P5Ww6mhTY07NGdXlcYgGxXRMGHFstO8tXdLzQVJcMEGEOHXVALUHFxGLqbft8bURsAlPt6RhXYEkIfj5iHW-UMgFK9EwISDgmqGydKXeR4IhAlFefybgpZWanbivrWAaJKgUICIN13C_4mHP')"></div>
+</div>
+<span class="font-label-md text-label-md text-primary">Washi</span>
+</button>
+<!-- Indigo Weave -->
+<button class="flex-shrink-0 group flex flex-col items-center gap-sm">
+<div class="w-20 h-20 bg-surface-container shadowbox-layer-1 border border-outline-variant overflow-hidden hover:border-primary transition-transform duration-75 active:translate-y-1">
+<div class="w-full h-full bg-cover" data-alt="A macro detail of a Japanese indigo-dyed textile weave pattern known as Sashiko. Geometric white stitching creates a repeating star-like motif across a deep navy blue textured fabric background. The lighting is soft, emphasizing the tactile quality of the threads and the rich indigo dye." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrKeQ7dIOt_TavVaixCTZFcEOU-hsr2KFxDHPJnMRkaNtx0-IcuIRW4I53KHyOnOpd44JCvnpyq2w0cHrdyeDkMBzxS9dAaIbLgoU_tz5Fq4Sxe0rL9H0k5cAZ8gs5F5OCcdjfHqqyFi-RbM7EKBBzlk4vwJ6Q6vUIzAWO-nJE6uAgtc_i7N4fHKQoRLsHfxAf4UPtq_sHS6pwvR64wsOOg_XlsgiqRteF0mCRJjFTslNJNqgHEIhiAFVTGaTsdkZXrnAOBNq5Sc79')"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Indigo</span>
+</button>
+<!-- Gold Foil -->
+<button class="flex-shrink-0 group flex flex-col items-center gap-sm">
+<div class="w-20 h-20 bg-surface-container shadowbox-layer-1 border border-outline-variant overflow-hidden hover:border-primary transition-transform duration-75 active:translate-y-1">
+<div class="w-full h-full bg-cover" data-alt="A luxurious close-up texture of crumpled gold foil with sharp, angular metallic reflections. The surface shows a high-contrast interplay of bright specular highlights and deep warm shadows, creating a tactile and opulent appearance suitable for premium digital papercraft." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJkgNGxUwytsL-rbIj9eJMzTeEwD6CBo7CjuZ8wL3waCEUPCryoiVf9mdfVFhcmLIGh3bwpiWF9hFdBLUv2HeswYfcpTGbF7QPt0padUkvqaaaifER-0gOUlLJ5vpGinHli2X9HEXRC-WMvYVPBAeQx9zwq49PHBQSlkxTsl0GV9iJRfFAJUnimP-ldG0eyreFVuB1iMf8v6ytihqfEjc_NPU3Lj9XP6KJfPnEDcvNjwmh0b_7MJrNY0QrR1iJL0L1KjygoM_7cpoo')"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Gold Foil</span>
+</button>
+<!-- Crimson Matte -->
+<button class="flex-shrink-0 group flex flex-col items-center gap-sm">
+<div class="w-20 h-20 bg-surface-container shadowbox-layer-1 border border-outline-variant overflow-hidden hover:border-primary transition-transform duration-75 active:translate-y-1">
+<div class="w-full h-full bg-cover" data-alt="A macro photo of deep crimson red matte cardstock with a visible fiber texture. The lighting is low and dramatic, revealing the subtle pits and grain of the heavy-weight paper. The color is rich, saturated, and sophisticated, evoking a sense of discipline and artistry." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAfWyiQwwXfYZ0zMg7XDnUxkOk9PaEQXaREeyEJhw6BQq__eUDqM9ON7BvIDOngK-Cz343dtirl8As4PR_iPceEP4sbriLs72WPsJbu6QP5MWHXwDBX1y98ewhC8pM6XAcpC-3K-erqUAhRHS13EjBpcgwJe3k0h-h7zs1byZ_yUXn9g134kNDsjMlm0KdnxkkR0t5ITQcqaH5wJq85XgYa00DJfI4C8xyJx1sC19ccTdhU9bbKJIDtQcMIzuTgWBydwDzEd7XIAXDg')"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Crimson</span>
+</button>
+<!-- Marble -->
+<button class="flex-shrink-0 group flex flex-col items-center gap-sm">
+<div class="w-20 h-20 bg-surface-container shadowbox-layer-1 border border-outline-variant overflow-hidden hover:border-primary transition-transform duration-75 active:translate-y-1">
+<div class="w-full h-full bg-cover" data-alt="An elegant black and white Suminagashi marble paper texture featuring flowing, organic ink swirls. The pattern is intricate and unpredictable, resembling smoke or ripples in water. The visual style is monochromatic, artistic, and traditional Japanese, emphasizing the 'Digital Origami' brand identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCuduRyKyjf1fka2NU1jp-MJJmtdP2FUCMYZqv3QziEfQcFHpqBPcFRIo-UcXmCUEB07U41SmWKLZLAtLnVkfSxIfOHpF-qoEEmOlmY_520z9Wgz6Ikb4CqQimM01uPKbIia7vfk89hqHDL7VTwyMK8TiUzbrzZVTyDiYRicGCK-Ti2rcl_TsfGxp8YKK8y4sWMC1luEArtIQdnjngPLl-bRZg5W0oEGP9V9_GpWSS7-pmzee-Pc5ikwn25Jcg7u4qbSLQziIzrApmL')"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Sumi</span>
+</button>
+</div>
+</div>
+<!-- Color Swatches -->
+<div class="space-y-lg">
+<h3 class="font-headline-sm text-headline-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="palette">palette</span>
+          Cardstock Selection
+        </h3>
+<div class="flex flex-wrap gap-md">
+<button class="w-12 h-12 rounded-full bg-[#f4f1e8] border-4 border-primary ring-2 ring-primary ring-offset-2 shadowbox-layer-1 transition-all active:scale-95"></button>
+<button class="w-12 h-12 rounded-full bg-[#5d4037] border border-outline-variant shadowbox-layer-1 transition-all active:scale-95"></button>
+<button class="w-12 h-12 rounded-full bg-[#1c1c17] border border-outline-variant shadowbox-layer-1 transition-all active:scale-95"></button>
+<button class="w-12 h-12 rounded-full bg-[#ba1a20] border border-outline-variant shadowbox-layer-1 transition-all active:scale-95"></button>
+<button class="w-12 h-12 rounded-full bg-[#4c56af] border border-outline-variant shadowbox-layer-1 transition-all active:scale-95"></button>
+<button class="w-12 h-12 rounded-full bg-[#ffe9e3] border border-outline-variant shadowbox-layer-1 transition-all active:scale-95"></button>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-xl pb-12 flex justify-center">
+<button class="group relative px-xl py-lg bg-tertiary text-on-tertiary font-headline-sm text-headline-sm uppercase tracking-widest shadowbox-layer-1 transition-all duration-75 active:translate-x-1 active:translate-y-1 active:shadow-none">
+<span class="relative z-10">Seal Identity</span>
+<!-- Diagonal paper effect on button -->
+<div class="absolute -top-1 -left-1 w-4 h-4 bg-surface border-r border-b border-outline-variant rotate-45 -translate-x-1/2 -translate-y-1/2"></div>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-highest shadow-[0_-4px_12px_rgba(93,64,55,0.1)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-lg px-6 py-1 shadow-[inset_1px_1px_2px_rgba(0,0,0,0.2)] hover:scale-105 transition-all steps(5) active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="brush" style="font-variation-settings: 'FILL' 1;">brush</span>
+<span class="font-label-md text-label-md">Studio</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-80 hover:scale-105 transition-all steps(5) active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="texture">texture</span>
+<span class="font-label-md text-label-md">Materials</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-80 hover:scale-105 transition-all steps(5) active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md">History</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-80 hover:scale-105 transition-all steps(5) active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="file_upload">file_upload</span>
+<span class="font-label-md text-label-md">Export</span>
+</button>
+</nav>
+<script>
+    // Lightweight atmospheric effect: subtle hover interaction for the avatar
+    const avatar = document.querySelector('img[alt="Digital Origami Samurai"]');
+    if (avatar) {
+      avatar.addEventListener('mousemove', (e) => {
+        const { left, top, width, height } = avatar.getBoundingClientRect();
+        const x = (e.clientX - left) / width - 0.5;
+        const y = (e.clientY - top) / height - 0.5;
+        
+        avatar.style.transform = `perspective(1000px) rotateY(${x * 20}deg) rotateX(${-y * 20}deg) scale(1.05)`;
+      });
+      
+      avatar.addEventListener('mouseleave', () => {
+        avatar.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)`;
+      });
+    }
+
+    // Micro-interaction for sliders
+    const sliders = document.querySelectorAll('input[type=range]');
+    sliders.forEach(slider => {
+      slider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        const display = e.target.closest('.space-y-sm').querySelector('.text-primary');
+        if (display) {
+          if (e.target.max == 400) {
+            display.textContent = `${val} GSM`;
+          } else {
+            display.textContent = `${val}%`;
+          }
+        }
+      });
+    });
+  </script>
+</body></html>

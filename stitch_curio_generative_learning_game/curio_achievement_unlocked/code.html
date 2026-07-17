@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curio - Achievement Unlocked</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "secondary-container": "#959efd",
+                        "primary": "#5f5f58",
+                        "outline-variant": "#c9c6bd",
+                        "on-surface-variant": "#474740",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "on-primary-container": "#6f6d66",
+                        "on-tertiary-fixed-variant": "#930010",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#2c160e",
+                        "primary-fixed": "#e5e2da",
+                        "on-secondary-fixed": "#000767",
+                        "surface-container-highest": "#ffdbd0",
+                        "primary-fixed-dim": "#c9c6be",
+                        "surface-bright": "#fff8f6",
+                        "on-primary-fixed": "#1c1c17",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#442a22",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#ffdbd0",
+                        "on-tertiary-fixed": "#410003",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#ffedeb",
+                        "surface-container": "#ffe9e3",
+                        "inverse-primary": "#c9c6be",
+                        "secondary": "#4c56af",
+                        "on-primary": "#ffffff",
+                        "background": "#fff8f6",
+                        "tertiary": "#ba1a20",
+                        "on-tertiary-container": "#cf2c2d",
+                        "on-secondary-container": "#27308a",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "surface-dim": "#fbd1c4",
+                        "outline": "#78776f",
+                        "surface-container-high": "#ffe2da",
+                        "secondary-fixed": "#e0e0ff",
+                        "primary-container": "#f4f1e8",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#5f5f58",
+                        "on-surface": "#2c160e",
+                        "surface-container-low": "#fff1ed",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#ffede8",
+                        "on-primary-fixed-variant": "#474741",
+                        "surface": "#fff8f6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "xl": "48px",
+                        "gutter": "20px",
+                        "unit": "4px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Bricolage Grotesque"],
+                        "label-md": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "headline-sm": ["Bricolage Grotesque"],
+                        "body-lg": ["Bricolage Grotesque"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "display-lg-mobile": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F4F1E8; /* Base Paper Layer */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            color: #2c160e;
+        }
+
+        .paper-card {
+            background-color: #fff8f6;
+            border: 1px solid #5D4037;
+            box-shadow: 0 8px 12px -3px rgba(93, 64, 55, 0.15), 0 4px 6px -2px rgba(93, 64, 55, 0.1);
+            position: relative;
+        }
+
+        .paper-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -1px 0 rgba(0,0,0,0.05);
+            pointer-events: none;
+        }
+
+        .paper-button {
+            background-color: #ba1a20;
+            color: #ffffff;
+            box-shadow: 0 2px 4px -1px rgba(93, 64, 55, 0.15);
+            transition: all 0.1s steps(5);
+            border: 1px solid rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .paper-button::before {
+             content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .paper-button:hover {
+            box-shadow: 0 8px 12px -3px rgba(93, 64, 55, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .paper-button:active {
+            box-shadow: none;
+            transform: translate(1px, 2px);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ba1a20;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); /* Diamond/leaf shape */
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Diagonal corner cuts */
+        .corner-cut {
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop overflow-hidden">
+<!-- Confetti Container -->
+<div class="absolute inset-0 pointer-events-none z-0" id="confetti-container"></div>
+<!-- Main Card -->
+<div class="paper-card corner-cut w-full max-w-lg p-xl z-10 flex flex-col items-center text-center">
+<!-- Centerpiece Medal Placeholder -->
+<div class="relative w-48 h-48 mb-lg animate-[pulse_3s_ease-in-out_infinite]">
+<img class="w-full h-full object-contain filter drop-shadow-xl" data-alt="A highly detailed 3D papercraft Grandmaster seal medal, constructed from distinct overlapping layers of crimson and gold textured cardstock. The medal features sharp, angular geometric folds resembling origami, representing a martial arts or samurai achievement. The design is tactile and skeuomorphic, illuminated by soft, warm studio lighting that highlights the matte fiber grain of the paper and creates ambient drop shadows between the layers. Set against a clean, light mode background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpsTAwS11KgBw_PCqUYEhyBD47EJpG76dHtsbeXxGcUl9JAUOsZ7YjyEf4V6buPJxyY78ik7C0Od3yoPe-p0jKL1KiGtZB-1nHRCSoyGtNu4I_Sfy7hNH1A6Qg0EgCJ770lu1SouVrf-X9jwsrSs3MvFIzFTEj8q_XSJgVH6Q1FO2oCE3KACoLt6n3A7p6Gm4kaLJIlk1Jh1-7AqkEOD0avFTxX_yEg5PvMHCCiGs-6v90BnzIKTEO2UKAtZdtriG8T0dWx99EGPkV"/>
+</div>
+<!-- Typography -->
+<h1 class="font-display-lg-mobile md:font-display-lg text-primary mb-sm">
+            Achievement Unlocked
+        </h1>
+<h2 class="font-headline-md text-tertiary mb-xl tracking-wide uppercase">
+            Way of the Master
+        </h2>
+<!-- Rewards List -->
+<div class="w-full space-y-sm mb-xl">
+<div class="flex items-center p-md bg-surface-container-low border border-outline-variant rounded-sm shadow-sm">
+<span class="material-symbols-outlined text-tertiary mr-md" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-body-lg text-on-surface flex-grow text-left">Reward</span>
+<span class="font-headline-sm text-tertiary">+500 XP</span>
+</div>
+<div class="flex items-center p-md bg-surface-container-low border border-outline-variant rounded-sm shadow-sm">
+<span class="material-symbols-outlined text-tertiary mr-md" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<span class="font-body-lg text-on-surface flex-grow text-left">New Avatar Unlocked</span>
+<span class="font-label-md text-on-surface-variant bg-surface-variant px-2 py-1 rounded">Paper Samurai</span>
+</div>
+</div>
+<!-- Actions -->
+<button class="paper-button corner-cut w-full py-md px-lg font-headline-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">share</span>
+            Share to Path
+        </button>
+<button class="mt-md font-label-md text-on-surface-variant hover:text-primary underline decoration-dotted underline-offset-4 transition-colors">
+            Return to Dojo
+        </button>
+</div>
+<script>
+        // Simple confetti generator
+        const container = document.getElementById('confetti-container');
+        const colors = ['#ba1a20', '#ffb3ac', '#c9c6be', '#474740']; // Tertiary, dim, outline, dark
+
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            
+            // Randomize properties
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            confetti.style.animationDelay = (Math.random() * 5) + 's';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Randomize size slightly
+            const size = Math.random() * 10 + 5 + 'px';
+            confetti.style.width = size;
+            confetti.style.height = size;
+
+            container.appendChild(confetti);
+        }
+    </script>
+</body></html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curio | Global Dojo Activity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#c9c6be",
+                    "outline": "#78776f",
+                    "inverse-primary": "#c9c6be",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#343d96",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#6f6d66",
+                    "on-background": "#2c160e",
+                    "on-error": "#ffffff",
+                    "background": "#fff8f6",
+                    "secondary-container": "#959efd",
+                    "inverse-surface": "#442a22",
+                    "surface-container-high": "#ffe2da",
+                    "secondary-fixed-dim": "#bdc2ff",
+                    "on-tertiary-container": "#cf2c2d",
+                    "surface-variant": "#ffdbd0",
+                    "surface-container-highest": "#ffdbd0",
+                    "surface-container": "#ffe9e3",
+                    "on-tertiary-fixed-variant": "#930010",
+                    "secondary": "#4c56af",
+                    "surface-container-low": "#fff1ed",
+                    "tertiary": "#ba1a20",
+                    "surface": "#fff8f6",
+                    "on-primary-fixed": "#1c1c17",
+                    "on-surface-variant": "#474740",
+                    "on-secondary-fixed": "#000767",
+                    "tertiary-fixed": "#ffdad6",
+                    "on-surface": "#2c160e",
+                    "tertiary-fixed-dim": "#ffb3ac",
+                    "primary-container": "#f4f1e8",
+                    "surface-dim": "#fbd1c4",
+                    "surface-bright": "#fff8f6",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#ffedeb",
+                    "primary-fixed": "#e5e2da",
+                    "secondary-fixed": "#e0e0ff",
+                    "on-primary-fixed-variant": "#474741",
+                    "primary": "#5f5f58",
+                    "on-secondary-container": "#27308a",
+                    "outline-variant": "#c9c6bd",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#5f5f58",
+                    "inverse-on-surface": "#ffede8",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#410003"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "unit": "4px",
+                    "gutter": "20px",
+                    "margin-desktop": "64px",
+                    "md": "16px",
+                    "xl": "48px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Bricolage Grotesque"],
+                    "label-md": ["Bricolage Grotesque"],
+                    "body-lg": ["Bricolage Grotesque"],
+                    "headline-sm": ["Bricolage Grotesque"],
+                    "body-md": ["Bricolage Grotesque"],
+                    "display-lg-mobile": ["Bricolage Grotesque"],
+                    "display-lg": ["Bricolage Grotesque"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .paper-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .origami-fold-tr {
+            clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 0 100%);
+        }
+
+        .origami-corner {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, transparent 50%, rgba(93,64,55,0.1) 50%, rgba(93,64,55,0.05) 100%);
+            position: absolute;
+            top: 0;
+            right: 0;
+            pointer-events: none;
+        }
+
+        .step-transition {
+            transition-timing-function: steps(5);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e5e2da;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-primary-container min-h-screen font-body-md text-on-surface flex flex-col overflow-x-hidden">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface shadow-[0_2px_4px_rgba(93,64,55,0.15)] flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container transition-all p-2 rounded-lg active:translate-y-0.5">menu</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">Curio</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-primary bg-surface-container-high px-4 py-1.5 rounded-full shadow-[2px_2px_0px_0px_rgba(93,64,55,0.2)]">1,240 XP</span>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 mt-20 mb-24 px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto w-full relative">
+<div class="paper-grain absolute inset-0 z-0"></div>
+<!-- Hero Header -->
+<section class="py-xl relative z-10">
+<div class="mb-sm">
+<span class="inline-block h-1 w-12 bg-tertiary mb-2"></span>
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">Global Dojo Activity</h2>
+<p class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-on-surface-variant italic mt-2">Scholar Deeds from across the fold.</p>
+</div>
+<!-- Diagonal Divider Ornament -->
+<div class="w-full h-px bg-outline-variant my-8 relative">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 border border-outline-variant bg-surface"></div>
+</div>
+</section>
+<!-- Deeds List -->
+<div class="space-y-gutter pb-xl relative z-10 custom-scrollbar h-full overflow-y-auto">
+<!-- Deed Card 1 -->
+<div class="group relative bg-surface border border-outline-variant origami-fold-tr p-md md:p-lg shadow-[2px_2px_0px_0px_rgba(93,64,55,0.1)] hover:shadow-[8px_8px_0px_0px_rgba(93,64,55,0.05)] transition-all duration-300 step-transition">
+<div class="origami-corner"></div>
+<div class="flex items-start gap-md">
+<div class="relative w-16 h-16 shrink-0 bg-secondary-fixed p-1 rotate-3 shadow-sm border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A stylized papercraft portrait of a modern samurai master in profile, composed of layered cream and charcoal geometric paper cutouts. The aesthetic is clean, tactile, and artistic, with soft ambient shadows between layers of cardstock against a warm parchment background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeiHOWkVLQUHldLIOjcaoUdyu6gntBmEYE6lVA3g0itJsWBhORme6NEik09pSd_98LdZHGxmIcpOq7pBxRLbSkR2MHY4EqdSTZRkasJEGxRYKgbxFAOeGPUPxfd40_CC7ZhbKKowkHAHHkV4Erazu7eSBvheWuyO1nBB0vaKhVGBS9Q8UT6EmmGIu9gyWEeyPwM77hSXk-B2AobBhV1-D4uleFwy2jgHk4WuoZcuhM1GLn1z5U_eL4znjL76aWceuCwey82wSCkbCi"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm-mobile text-on-surface">Miyamoto M.</h3>
+<p class="font-body-md text-on-surface-variant">just mastered <span class="text-tertiary font-bold">Zen Architecture</span></p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div class="flex items-center gap-4 mt-3 pt-3 border-t border-dotted border-outline-variant">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Kyoto, JP</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>2 mins ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Deed Card 2 -->
+<div class="group relative bg-surface border border-outline-variant origami-fold-tr p-md md:p-lg shadow-[2px_2px_0px_0px_rgba(93,64,55,0.1)] hover:shadow-[8px_8px_0px_0px_rgba(93,64,55,0.05)] transition-all duration-300 step-transition">
+<div class="origami-corner"></div>
+<div class="flex items-start gap-md">
+<div class="relative w-16 h-16 shrink-0 bg-tertiary-fixed p-1 -rotate-2 shadow-sm border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="An origami-inspired papercraft avatar of a scholar wearing circular glasses, constructed from overlapping pieces of textured beige and deep red paper. The character has a serene expression and sits against a soft-lit, matte paper background with visible fiber grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfliX7xARVZXuk-OUCM6CHZEG-AYVUs4hPLtx2oYS6PpZxqtVnc23Kn-3z-MI3mkWuZhIa0k9LyoQFv8ClJx_hvaFaPH7So5slNCn6Qut3m7puwRLHrRGX6jw10PpyLSZiBI1zq6z8laWeln99iCT2MPBrXHv_8yGGXKSjl4gNGjflOoETuMOmI6trxr5ICwZPC0fp5dMRjb3xycIxeh_VjOMRIEbj2CoQuRs-pGHSJOs_a2YR9r9Hwe9lvs0twkSzx7RckmVjGDpp"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm-mobile text-on-surface">Elena K.</h3>
+<p class="font-body-md text-on-surface-variant">claimed the <span class="text-tertiary font-bold">Iron Brush</span> reward</p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">swords</span>
+</div>
+<div class="flex items-center gap-4 mt-3 pt-3 border-t border-dotted border-outline-variant">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Berlin, DE</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>15 mins ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Deed Card 3 (Featured) -->
+<div class="group relative bg-surface-container-high border-2 border-tertiary origami-fold-tr p-md md:p-lg shadow-[4px_4px_0px_0px_rgba(157,29,29,0.2)] hover:shadow-[12px_12px_0px_0px_rgba(157,29,29,0.1)] transition-all duration-300 step-transition">
+<div class="origami-corner bg-tertiary opacity-10"></div>
+<div class="flex items-start gap-md">
+<div class="relative w-16 h-16 shrink-0 bg-surface p-1 rotate-1 shadow-sm border border-tertiary">
+<img class="w-full h-full object-cover" data-alt="A detailed paper sculpture of a zen master meditating, created with sharp angular folds and overlapping shadows in shades of cream and charcoal. The composition is artistic and minimalist, reflecting a calm and disciplined spirit within the Curio community brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSLlIPpPArfU4CGhh-S970KzDoKUDLcj_lt3ZJgoRwD73rM3jqQLYC_GbPQXfU2_bAD-IpUVKU1Gv83Js9Z9noA6GEZTBejrFQP9sHCSNo75bZQl82BsnqLSBRoOQRcQK0hjBUB9_mGnnIX_PLJe-bY2kOITkdK-uUmvZzAhKoBUD9m4VswZ3WAmjPpLEo7RyrdbF7R58kYTczv30pDvM2iEzRteQLc49bB6BWwwjyddzeiN9_Tw_zzVbrKkPden5O0H5AuLAMAjTh"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<div>
+<div class="bg-tertiary text-on-tertiary text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-sm inline-block mb-1 font-bold">Master Deed</div>
+<h3 class="font-headline-sm text-headline-sm-mobile text-on-surface">Kenji W.</h3>
+<p class="font-body-md text-on-surface-variant">achieved <span class="text-tertiary font-bold">1,000 Days of Focus</span></p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-4xl" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div class="flex items-center gap-4 mt-3 pt-3 border-t border-dotted border-tertiary/30">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>San Francisco, US</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>1 hour ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Deed Card 4 -->
+<div class="group relative bg-surface border border-outline-variant origami-fold-tr p-md md:p-lg shadow-[2px_2px_0px_0px_rgba(93,64,55,0.1)] hover:shadow-[8px_8px_0px_0px_rgba(93,64,55,0.05)] transition-all duration-300 step-transition">
+<div class="origami-corner"></div>
+<div class="flex items-start gap-md">
+<div class="relative w-16 h-16 shrink-0 bg-secondary-fixed p-1 -rotate-6 shadow-sm border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A paper-folded aesthetic portrait of a young digital artist with a creative bun hairstyle, made from layered pastel cardstock. The art style emphasizes sharp geometric folds and subtle ambient occlusions for a tactile, physical 3D papercraft effect." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDovWcO_p_A4QUDNkmXXX9Ih9N0x2nFWwNQDxNSWUFmNe_plHmpYLxellADBBBK25-1fBQ5LWSrHSDc3rJgPFkg6mLlEVGkb1ZFUPXO1zUlJoEWxhxoTy7k_az9OK2i0-BU_rsgvVUiPWO49x4vtjweZ05JqCZWriaDOt0tDXXKBnzLwP3s9pB7e9c5NRBmmu76l3YOrqC8Dcj6StZVnhU7sshX15wolDIz-KnBgZ9G0yDPAYA-4CZXwizT_qkhBwqJYDaQmK5uO4Dl"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm-mobile text-on-surface">Sora T.</h3>
+<p class="font-body-md text-on-surface-variant">unlocked <span class="text-tertiary font-bold">Paper Crane Mastery</span></p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">draw</span>
+</div>
+<div class="flex items-center gap-4 mt-3 pt-3 border-t border-dotted border-outline-variant">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Tokyo, JP</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>3 hours ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-4 pt-2 bg-surface-container rounded-t-xl shadow-[0_-4px_12px_rgba(93,64,55,0.1)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-transform active:scale-95 step-transition">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 shadow-[2px_2px_0px_0px_rgba(93,64,55,0.2)] transition-transform active:scale-95 step-transition">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-md text-label-md">Explore</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-transform active:scale-95 step-transition">
+<span class="material-symbols-outlined">swords</span>
+<span class="font-label-md text-label-md">Duels</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-transform active:scale-95 step-transition">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<!-- FAB for New Post -->
+<button class="fixed bottom-24 right-margin-mobile md:right-margin-desktop bg-tertiary text-on-tertiary w-14 h-14 rounded-full shadow-[4px_4px_0px_0px_rgba(93,64,55,0.3)] flex items-center justify-center transition-all hover:translate-y-[-4px] active:translate-y-[2px] active:shadow-none z-50">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+<script>
+        // Micro-interactions for paper-like feel
+        document.querySelectorAll('.origami-fold-tr').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'translate(2px, 2px)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'translate(0px, 0px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        // Simple visibility observer for scroll reveal
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.origami-fold-tr').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-4', 'transition-all', 'duration-500');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

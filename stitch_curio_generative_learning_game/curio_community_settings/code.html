@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curio - Community Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb3ac",
+                    "primary-fixed-dim": "#c9c6be",
+                    "background": "#fff8f6",
+                    "on-primary-fixed": "#1c1c17",
+                    "secondary-fixed-dim": "#bdc2ff",
+                    "on-secondary-fixed-variant": "#343d96",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#fff1ed",
+                    "surface-container": "#ffe9e3",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#2c160e",
+                    "surface-dim": "#fbd1c4",
+                    "primary-fixed": "#e5e2da",
+                    "error": "#ba1a1a",
+                    "primary": "#5f5f58",
+                    "tertiary-fixed": "#ffdad6",
+                    "surface-bright": "#fff8f6",
+                    "on-tertiary-fixed": "#410003",
+                    "surface-container-high": "#ffe2da",
+                    "on-primary-fixed-variant": "#474741",
+                    "surface": "#fff8f6",
+                    "secondary-container": "#959efd",
+                    "on-secondary-fixed": "#000767",
+                    "on-background": "#2c160e",
+                    "inverse-on-surface": "#ffede8",
+                    "on-secondary-container": "#27308a",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c9c6be",
+                    "outline-variant": "#c9c6bd",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#ffdbd0",
+                    "on-tertiary-fixed-variant": "#930010",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#474740",
+                    "on-tertiary-container": "#cf2c2d",
+                    "outline": "#78776f",
+                    "secondary-fixed": "#e0e0ff",
+                    "secondary": "#4c56af",
+                    "tertiary": "#ba1a20",
+                    "primary-container": "#f4f1e8",
+                    "surface-variant": "#ffdbd0",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#442a22",
+                    "tertiary-container": "#ffedeb",
+                    "surface-tint": "#5f5f58",
+                    "on-primary-container": "#6f6d66"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "margin-desktop": "64px",
+                    "lg": "24px",
+                    "gutter": "20px",
+                    "xl": "48px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Bricolage Grotesque"],
+                    "display-lg": ["Bricolage Grotesque"],
+                    "headline-sm": ["Bricolage Grotesque"],
+                    "label-md": ["Bricolage Grotesque"],
+                    "body-md": ["Bricolage Grotesque"],
+                    "headline-md": ["Bricolage Grotesque"],
+                    "display-lg-mobile": ["Bricolage Grotesque"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .paper-grain {
+            background-image: url("https://www.transparenttextures.com/patterns/cardboard-flat.png");
+            mix-blend-mode: multiply;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .paper-shadow-1 {
+            box-shadow: 2px 2px 4px rgba(93, 64, 55, 0.15);
+        }
+
+        .paper-shadow-2 {
+            box-shadow: 8px 8px 16px rgba(93, 64, 55, 0.12);
+        }
+
+        .folded-edge {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 95% 100%, 0 100%);
+        }
+
+        .diagonal-split {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+        }
+
+        /* Lever Toggle Styling */
+        .lever-track {
+            width: 40px;
+            height: 64px;
+            background: #e5e2da;
+            border: 1px solid #c9c6bd;
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .lever-handle {
+            width: 100%;
+            height: 32px;
+            background: #ffffff;
+            border: 1px solid #5f5f58;
+            box-shadow: 0 4px 0 #5f5f58;
+            transition: transform 0.2s steps(5), background-color 0.2s;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lever-active .lever-handle {
+            transform: translateY(32px);
+            background: #ba1a20; /* Terracotta highlight */
+            border-color: #410003;
+            box-shadow: 0 -4px 0 #410003;
+        }
+
+        .lever-active .lever-handle .material-symbols-outlined {
+            color: white;
+        }
+
+        /* Step Motion */
+        .step-transition {
+            transition-timing-function: steps(5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen relative">
+<div class="fixed inset-0 paper-grain z-50"></div>
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 border-b border-outline-variant bg-surface-container-low shadow-[0_2px_4px_rgba(93,64,55,0.15)]">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform p-2 rounded-lg hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Community Settings</h1>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tighter">Curio</div>
+</div>
+</header>
+<main class="max-w-3xl mx-auto px-margin-mobile py-8 pb-32">
+<!-- Hero Decorative Section -->
+<div class="relative mb-12 diagonal-split bg-primary-container p-8 paper-shadow-1 overflow-hidden">
+<div class="absolute -right-8 -top-8 opacity-10 rotate-12">
+<span class="material-symbols-outlined text-[160px]" data-icon="diversity_3">diversity_3</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-primary-container mb-2 relative z-10">Notification Scrolls</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container/80 max-w-md relative z-10">Configure how the whispers of the community reach your study hall.</p>
+</div>
+<!-- Settings List -->
+<div class="space-y-6">
+<!-- Mastery Setting -->
+<div class="flex items-start gap-6 bg-surface-container-lowest p-6 border border-outline-variant paper-shadow-1 group hover:paper-shadow-2 transition-all duration-300 folded-edge">
+<div class="lever-track flex-shrink-0 lever-active" onclick="this.classList.toggle('lever-active')">
+<div class="lever-handle">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="stat_3">stat_3</span>
+</div>
+</div>
+<div class="flex-grow pt-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Masteries</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Announce your scholarly triumphs. Show when you master a new topic to inspire fellow students.</p>
+</div>
+</div>
+<!-- Daily Streaks Setting -->
+<div class="flex items-start gap-6 bg-surface-container-lowest p-6 border border-outline-variant paper-shadow-1 group hover:paper-shadow-2 transition-all duration-300 folded-edge">
+<div class="lever-track flex-shrink-0" onclick="this.classList.toggle('lever-active')">
+<div class="lever-handle">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="local_fire_department">local_fire_department</span>
+</div>
+</div>
+<div class="flex-grow pt-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Daily Streaks</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Let the fire burn bright. Display significant streak milestones as a testament to your discipline.</p>
+</div>
+</div>
+<!-- New Challenges Setting -->
+<div class="flex items-start gap-6 bg-surface-container-lowest p-6 border border-outline-variant paper-shadow-1 group hover:paper-shadow-2 transition-all duration-300 folded-edge">
+<div class="lever-track flex-shrink-0 lever-active" onclick="this.classList.toggle('lever-active')">
+<div class="lever-handle">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="swords">swords</span>
+</div>
+</div>
+<div class="flex-grow pt-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">New Challenges</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Alerts for community-wide duels and time-limited intellectual battles.</p>
+</div>
+</div>
+<!-- Scholar Deeds Setting -->
+<div class="flex items-start gap-6 bg-surface-container-lowest p-6 border border-outline-variant paper-shadow-1 group hover:paper-shadow-2 transition-all duration-300 folded-edge">
+<div class="lever-track flex-shrink-0 lever-active" onclick="this.classList.toggle('lever-active')">
+<div class="lever-handle">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="history_edu">history_edu</span>
+</div>
+</div>
+<div class="flex-grow pt-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Scholar Deeds</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">General activity feed from fellow students. Keep a pulse on the collective pursuit of knowledge.</p>
+</div>
+</div>
+</div>
+<!-- Decorative Footer Element -->
+<div class="mt-12 p-8 border-t-2 border-dashed border-outline-variant flex flex-col items-center opacity-40">
+<span class="material-symbols-outlined text-4xl mb-4" data-icon="auto_awesome">auto_awesome</span>
+<p class="font-label-md text-label-md uppercase tracking-widest">Paths are set in paper</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-surface-container-high shadow-[0_-4px_12px_rgba(93,64,55,0.1)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="font-label-md text-label-md">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-label-md text-label-md">Deeds</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-label-md text-label-md">Market</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Curio</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction logic for lever toggles
+        document.querySelectorAll('.lever-track').forEach(lever => {
+            lever.addEventListener('click', function() {
+                // The class toggle is handled inline for simplicity in this prototype
+                // Sound effect or haptic could be added here
+            });
+        });
+
+        // Atmospheric micro-interaction: subtle page tilt on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const amount = 2;
+            const x = (e.clientX / window.innerWidth - 0.5) * amount;
+            const y = (e.clientY / window.innerHeight - 0.5) * amount;
+            document.body.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg)`;
+        });
+    </script>
+</body></html>

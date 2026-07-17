@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Digital Origami Texture & Depth */
+        .paper-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+            background-color: #f4f1e8;
+        }
+
+        .paper-cut-inset {
+            box-shadow: inset 2px 2px 4px rgba(93, 64, 55, 0.2), 
+                        inset -1px -1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .shadowbox-level-1 {
+            box-shadow: 2px 2px 0px 0px rgba(93, 64, 55, 0.15);
+        }
+
+        .shadowbox-level-2 {
+            box-shadow: 8px 8px 16px rgba(93, 64, 55, 0.12);
+        }
+
+        .diagonal-fold {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
+        }
+
+        .crease-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(93, 64, 55, 0.1) 50%, transparent);
+        }
+
+        /* Step Timing for Stop-Motion Feel */
+        .animate-step {
+            transition-timing-function: steps(5);
+        }
+
+        /* Paper Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            background: #e5e2da;
+            border-radius: 2px;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 12px;
+            background: #5f5f58;
+            border: 1px solid #474740;
+            margin-top: -8px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px rgba(93,64,55,0.2);
+        }
+
+        /* Toggle Button Custom Styling */
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #959efd;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+            background-color: #ffffff;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#ba1a20",
+                        "on-tertiary-container": "#cf2c2d",
+                        "on-surface-variant": "#474740",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#fff1ed",
+                        "primary-fixed": "#e5e2da",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c9c6bd",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e0e0ff",
+                        "primary": "#5f5f58",
+                        "on-tertiary-fixed-variant": "#930010",
+                        "on-primary-fixed-variant": "#474741",
+                        "on-primary-container": "#6f6d66",
+                        "tertiary-fixed": "#ffdad6",
+                        "surface-tint": "#5f5f58",
+                        "surface": "#fff8f6",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c9c6be",
+                        "tertiary-container": "#ffedeb",
+                        "primary-fixed-dim": "#c9c6be",
+                        "on-primary-fixed": "#1c1c17",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "secondary": "#4c56af",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#ffdbd0",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "surface-dim": "#fbd1c4",
+                        "primary-container": "#f4f1e8",
+                        "inverse-surface": "#442a22",
+                        "on-tertiary-fixed": "#410003",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "on-secondary-fixed": "#000767",
+                        "surface-bright": "#fff8f6",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "surface-variant": "#ffdbd0",
+                        "surface-container-high": "#ffe2da",
+                        "on-surface": "#2c160e",
+                        "on-secondary-container": "#27308a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#959efd",
+                        "surface-container": "#ffe9e3",
+                        "on-background": "#2c160e",
+                        "outline": "#78776f",
+                        "inverse-on-surface": "#ffede8",
+                        "background": "#fff8f6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Bricolage Grotesque"],
+                        "display-lg": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "label-md": ["Bricolage Grotesque"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "display-lg-mobile": ["Bricolage Grotesque"],
+                        "body-lg": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background paper-texture min-h-screen text-on-background selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile py-sm w-full sticky top-0 z-50 bg-surface shadow-[2px_2px_0px_0px_rgba(93,64,55,0.15)] border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-tertiary-container transition-transform duration-75 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">menu</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary uppercase tracking-tighter">Curio Studio</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="font-bold text-tertiary">Studio</span>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-tertiary-container transition-transform duration-75 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">settings</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-xl flex flex-col lg:flex-row gap-xl">
+<!-- Preview Canvas (The Hero) -->
+<div class="flex-1 relative aspect-square md:aspect-[4/3] bg-surface-container-low rounded-xl shadowbox-level-2 border border-outline-variant overflow-hidden group">
+<!-- Background WebGL/Animation placeholder simulation -->
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary to-transparent"></div>
+<div class="absolute inset-0 flex items-center justify-center p-xl">
+<!-- Selected Origami Pattern Preview Card -->
+<div class="relative w-full h-full max-w-md max-h-md flex items-center justify-center bg-surface p-gutter border border-primary shadowbox-level-1 transform transition-all animate-step duration-300 hover:scale-105" id="pattern-preview">
+<img class="w-full h-full object-contain" data-alt="A macro photography shot of an intricate origami paper pattern featuring deep navy blue and white traditional Japanese wave (Seigaiha) motifs. The texture is rough and fibrous, showing the physical folds and sharp creases of high-quality washi paper. The lighting is soft and directional, casting subtle shadows within the folds to emphasize the three-dimensional papercraft construction against a warm off-white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAes6KvjyutByii849CdtAvJMNZwN4-ToO1H4FReZ4Oj_kYKISCuqgJL5hm6AUsgioH3K9h258LVQF2TS5mvvs4zl5SVf1wIgKeJbEcTU0iFw-CSOnaqwT84ox17Rn_osDZ_aeXo5yyk9tfn32Dc8nAEZ5fh3dQso92ww4QkjHBdNza6k2_LQ2mN6yal8IqOMXE5yF1SOiuTXZZ78tDFke5b604R17tS3Jm5Zljjd9sXGevHjpld0fxCSJAikb4Zum-YP5H7REx6Bgy"/>
+<!-- Overlay Grain -->
+<div class="absolute inset-0 pointer-events-none mix-blend-overlay opacity-30 paper-texture"></div>
+</div>
+</div>
+<!-- Breadcrumbs / Status Inset -->
+<div class="absolute top-md left-md flex gap-sm">
+<div class="bg-primary px-3 py-1 text-surface font-label-md text-label-md rounded-sm uppercase tracking-widest flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">brush</span>
+                    Current: Wave Pattern
+                </div>
+<div class="bg-surface-container-highest px-3 py-1 text-on-surface-variant font-label-md text-label-md rounded-sm border border-outline-variant">
+                    Layer 04 / Fold 12
+                </div>
+</div>
+</div>
+<!-- Editor Controls Panel -->
+<aside class="w-full lg:w-96 flex flex-col gap-lg">
+<!-- Controls Section -->
+<section class="bg-surface p-gutter shadowbox-level-1 border border-outline-variant diagonal-fold">
+<h2 class="font-headline-md text-headline-md text-primary mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">tune</span>
+                    Configuration
+                </h2>
+<div class="crease-line mb-lg"></div>
+<div class="flex flex-col gap-xl">
+<!-- Scale Slider -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-tighter">Scale</label>
+<span class="font-bold text-secondary" id="scale-val">100%</span>
+</div>
+<div class="paper-cut-inset p-4 rounded-lg bg-surface-container-lowest">
+<input class="w-full" max="200" min="50" oninput="document.getElementById('scale-val').innerText = this.value + '%'" type="range" value="100"/>
+</div>
+</div>
+<!-- Rotate Slider -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-tighter">Rotation</label>
+<span class="font-bold text-secondary" id="rotate-val">0°</span>
+</div>
+<div class="paper-cut-inset p-4 rounded-lg bg-surface-container-lowest">
+<input class="w-full" max="360" min="0" oninput="document.getElementById('rotate-val').innerText = this.value + '°'" type="range" value="0"/>
+</div>
+</div>
+<!-- Invert Color Toggle -->
+<div class="flex items-center justify-between paper-cut-inset p-4 rounded-lg bg-surface-container-lowest">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-tighter">Invert Palette</span>
+<div class="relative inline-block w-12 h-6 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-outline-variant appearance-none cursor-pointer z-10" id="invert-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-primary-fixed cursor-pointer" for="invert-toggle">
+<span class="toggle-dot block w-6 h-6 rounded-full transition-transform duration-200 ease-in"></span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Library/Quick Select (Asymmetric Layout) -->
+<section class="flex-1">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-md px-2">RECENT TEXTURES</h3>
+<div class="grid grid-cols-3 gap-sm">
+<div class="aspect-square bg-surface border border-outline-variant shadowbox-level-1 hover:scale-105 active:translate-y-1 transition-all animate-step p-1 cursor-pointer">
+<div class="w-full h-full bg-tertiary-container opacity-50 border border-dashed border-tertiary"></div>
+</div>
+<div class="aspect-square bg-surface border border-outline-variant shadowbox-level-1 hover:scale-105 active:translate-y-1 transition-all animate-step p-1 cursor-pointer border-secondary border-2">
+<img class="w-full h-full object-cover" data-alt="A tightly repeated pattern of small Japanese hexagons in a muted indigo and cream color palette, printed on textured mulberry paper. The pattern is slightly offset and hand-stamped in appearance, featuring natural ink variations and visible paper pulp fibers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIDQuvKldYReOkgiFGSyNQChpN6VFnIGNtFCxwiNRd1CnafdGlHj8rjJPa1s1h7xDkSnox_ZVdtxEyRW2iP7bebjoZANBSx2BMNdjuIUgOjO9ESnkI32I6JZ90WLzLNtwdiJNvQ_ziJqWqnB6TLIs7X83SxlP23kBigLvjDVJzaLp469-T8TJaIPDMfyyGIlUWfJJpjlk2cnxiKtwIz31a1lsgXvpD84HOXJs-ICKaW2vXJPxN5kxyEVi_PEjJuxOQ_zGZgx5k72pH"/>
+</div>
+<div class="aspect-square bg-surface border border-outline-variant shadowbox-level-1 hover:scale-105 active:translate-y-1 transition-all animate-step p-1 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A delicate washi paper texture featuring hand-painted cherry blossom petals scattered across a warm cream background. The petals are rendered in a minimalist sumi-e brush style with varying degrees of transparency and soft edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiE_k-73mmltx5rthtyjPa3eA-QZE__N3PGR_f9BFwcVWqu18i9fc83K_Ab1DuFJ8OPffKTEB4IUY_xogGb0gXZdG0nR-eY3jz1lBB6gwMApEBBTpTfkeU6DaEEdA_lIwoJrDtQbdsEWLX6uM5H0ZIZipt7kMTzngTepCZzFwQ3UWvC7LhMqSTrF69GTvPL3u2DtE5-hjelnxdKp7s7M5gfZoTuLoTAQ4cDf1NXCYuitYp58Tfix_OtpJN-rRPqW2AtFIenpI9QLP0"/>
+</div>
+</div>
+</section>
+<!-- Primary Action Button -->
+<button class="w-full py-lg bg-surface border-2 border-primary-fixed text-primary font-display-lg-mobile text-display-lg-mobile uppercase tracking-[0.2em] shadowbox-level-2 hover:bg-secondary-container hover:text-on-secondary-container hover:border-secondary transition-all animate-step active:translate-x-1 active:translate-y-1 active:shadow-none group relative overflow-hidden">
+<span class="relative z-10">Seal Identity</span>
+<!-- Background texture layer inside button -->
+<div class="absolute inset-0 opacity-10 paper-texture pointer-events-none"></div>
+</button>
+</aside>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-highest shadow-lg rounded-t-xl">
+<!-- Studio (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-lg px-6 py-1 shadow-[inset_1px_1px_2px_rgba(0,0,0,0.2)] hover:scale-105 transition-all steps(5)" href="#">
+<span class="material-symbols-outlined">brush</span>
+<span class="font-label-md text-label-md">Studio</span>
+</a>
+<!-- Materials -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-80 hover:scale-105 transition-all steps(5)" href="#">
+<span class="material-symbols-outlined">texture</span>
+<span class="font-label-md text-label-md">Materials</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-80 hover:scale-105 transition-all steps(5)" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+<!-- Export -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-80 hover:scale-105 transition-all steps(5)" href="#">
+<span class="material-symbols-outlined">file_upload</span>
+<span class="font-label-md text-label-md">Export</span>
+</a>
+</nav>
+<div class="h-32"></div> <!-- Spacer for fixed footer -->
+<script>
+        // Micro-interactions for the preview scale/rotate
+        const scaleInput = document.querySelector('input[min="50"]');
+        const rotateInput = document.querySelector('input[min="0"]');
+        const previewElement = document.getElementById('pattern-preview');
+        const invertToggle = document.getElementById('invert-toggle');
+
+        function updatePreview() {
+            const scale = scaleInput.value / 100;
+            const rotate = rotateInput.value;
+            const invert = invertToggle.checked ? 'invert(1) hue-rotate(180deg)' : 'none';
+            
+            previewElement.style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+            previewElement.style.filter = invert;
+        }
+
+        scaleInput.addEventListener('input', updatePreview);
+        rotateInput.addEventListener('input', updatePreview);
+        invertToggle.addEventListener('change', updatePreview);
+
+        // Simple button press effect simulation via JS for tactile feedback
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'translate(2px, 2px)';
+                if(el.classList.contains('shadowbox-level-2')) el.classList.remove('shadowbox-level-2');
+                if(el.classList.contains('shadowbox-level-1')) el.classList.remove('shadowbox-level-1');
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = '';
+                // Restore elevation state would be handled by CSS normally, this is for immediate feedback
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+    </script>
+</body></html>

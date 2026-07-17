@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Scrolls - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes paper-fold {
+            0% { transform: scaleY(0.98) translateY(2px); opacity: 0.9; }
+            100% { transform: scaleY(1) translateY(0); opacity: 1; }
+        }
+        .paper-animate {
+            animation: paper-fold 0.4s steps(5) forwards;
+        }
+        .mat-icon {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .paper-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        }
+        /* Custom Toggle Styling */
+        .seal-toggle:checked + .seal-track {
+            background-color: #ba1a20; /* tertiary / Bushido Red */
+        }
+        .seal-toggle:checked + .seal-track .seal-thumb {
+            transform: translateX(24px) rotate(180deg);
+            background-color: #ffffff;
+        }
+        /* Range Slider Styling */
+        .parchment-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: #c9c6bd;
+            border-radius: 0;
+        }
+        .parchment-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 32px;
+            background: #5D4037;
+            cursor: pointer;
+            border: 2px solid #F4F1E8;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            clip-path: polygon(10% 0, 90% 0, 100% 20%, 100% 80%, 90% 100%, 10% 100%, 0 80%, 0 20%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#78776f",
+                      "on-primary-fixed": "#1c1c17",
+                      "surface-dim": "#fbd1c4",
+                      "primary-container": "#f4f1e8",
+                      "tertiary-fixed-dim": "#ffb3ac",
+                      "on-secondary-fixed": "#000767",
+                      "tertiary-fixed": "#ffdad6",
+                      "surface": "#fff8f6",
+                      "secondary-fixed": "#e0e0ff",
+                      "inverse-surface": "#442a22",
+                      "outline-variant": "#c9c6bd",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#ba1a20",
+                      "secondary-fixed-dim": "#bdc2ff",
+                      "primary-fixed": "#e5e2da",
+                      "on-secondary-container": "#27308a",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#930010",
+                      "secondary": "#4c56af",
+                      "on-tertiary-container": "#cf2c2d",
+                      "inverse-on-surface": "#ffede8",
+                      "on-background": "#2c160e",
+                      "surface-variant": "#ffdbd0",
+                      "primary": "#5f5f58",
+                      "surface-tint": "#5f5f58",
+                      "background": "#fff8f6",
+                      "surface-container-highest": "#ffdbd0",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fff8f6",
+                      "on-surface": "#2c160e",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#6f6d66",
+                      "surface-container-high": "#ffe2da",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#c9c6be",
+                      "on-secondary-fixed-variant": "#343d96",
+                      "on-primary-fixed-variant": "#474741",
+                      "on-tertiary-fixed": "#410003",
+                      "secondary-container": "#959efd",
+                      "surface-container": "#ffe9e3",
+                      "on-surface-variant": "#474740",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#c9c6be",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#fff1ed",
+                      "tertiary-container": "#ffedeb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "48px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "unit": "4px",
+                      "md": "16px",
+                      "gutter": "20px",
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "label-md": ["Bricolage Grotesque"],
+                      "headline-sm": ["Bricolage Grotesque"],
+                      "display-lg": ["Bricolage Grotesque"],
+                      "display-lg-mobile": ["Bricolage Grotesque"],
+                      "body-md": ["Bricolage Grotesque"],
+                      "body-lg": ["Bricolage Grotesque"],
+                      "headline-md": ["Bricolage Grotesque"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-primary-container paper-texture text-on-surface min-h-screen font-body-md overflow-x-hidden selection:bg-tertiary/30 selection:text-tertiary">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-primary-container dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-[2px_2px_4px_rgba(93,64,55,0.15)] flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-4">
+<button aria-label="Go back" class="flex items-center justify-center w-10 h-10 hover:bg-surface-variant/50 transition-all steps(5) active:translate-y-0.5 active:translate-x-0.5 active:shadow-none">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-on-surface font-bold tracking-tight">Notification Scrolls</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-variant/50 transition-all steps(5)">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</header>
+<main class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop py-lg space-y-xl pb-32">
+<!-- Hero Visual Section (Paper Craft Aesthetic) -->
+<section class="relative h-48 md:h-64 w-full bg-surface-container-high border border-outline shadow-sm overflow-hidden flex items-center justify-center paper-animate" style="clip-path: polygon(0 0, 100% 0, 100% 90%, 95% 100%, 0 100%);">
+
+<div class="relative text-center z-10 px-md">
+<span class="material-symbols-outlined text-6xl text-tertiary mb-sm" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background">Seal Your Focus</h2>
+<p class="font-body-md text-on-surface-variant max-w-sm mx-auto">Master the flow of whispers from the digital dojo.</p>
+</div>
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-tertiary opacity-5 rotate-45 border-l border-t border-tertiary/20"></div>
+</section>
+<!-- Delivery Method Section -->
+<section class="space-y-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary">drafts</span>
+<h3 class="font-headline-sm text-headline-sm text-on-background uppercase tracking-widest border-b-2 border-tertiary/20 pb-1">Delivery Method</h3>
+</div>
+<div class="bg-surface p-lg border border-on-background/10 shadow-[4px_4px_0px_rgba(93,64,55,0.05)] relative">
+<div class="flex justify-between items-center mb-lg">
+<div class="flex flex-col">
+<span class="font-headline-sm text-on-surface">Silent Scroll</span>
+<span class="text-xs text-outline uppercase font-bold tracking-tighter">Low Frequency</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-headline-sm text-tertiary">Echoing Bell</span>
+<span class="text-xs text-outline uppercase font-bold tracking-tighter">High Frequency</span>
+</div>
+</div>
+<div class="relative px-2">
+<input class="w-full parchment-slider" max="10" min="1" step="1" type="range" value="3"/>
+<div class="flex justify-between mt-2">
+<span class="w-1 h-2 bg-outline-variant"></span>
+<span class="w-1 h-2 bg-outline-variant"></span>
+<span class="w-1 h-2 bg-outline-variant"></span>
+<span class="w-1 h-2 bg-outline-variant"></span>
+<span class="w-1 h-2 bg-outline-variant"></span>
+</div>
+</div>
+<p class="mt-md font-body-md text-on-surface-variant italic">The frequency of your alerts determines the weight of your mental burden.</p>
+</div>
+</section>
+<!-- Scroll Arrival Section -->
+<section class="space-y-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary">schedule</span>
+<h3 class="font-headline-sm text-headline-sm text-on-background uppercase tracking-widest border-b-2 border-tertiary/20 pb-1">Scroll Arrival</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Option 1 -->
+<label class="group cursor-pointer relative block">
+<input checked="" class="sr-only peer" name="arrival" type="radio"/>
+<div class="bg-primary-container p-md border-2 border-on-background/10 peer-checked:border-tertiary peer-checked:shadow-[6px_6px_0px_rgba(186,26,32,0.1)] transition-all steps(5) flex items-center gap-md hover:translate-x-1">
+<div class="w-12 h-12 bg-on-background/5 flex items-center justify-center peer-checked:bg-tertiary/10">
+<span class="material-symbols-outlined text-on-surface-variant peer-checked:text-tertiary">bolt</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm leading-tight">Immediate</p>
+<p class="text-xs text-outline font-bold uppercase">Instant Whisper</p>
+</div>
+<div class="ml-auto opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-tertiary">verified</span>
+</div>
+</div>
+</label>
+<!-- Option 2 -->
+<label class="group cursor-pointer relative block">
+<input class="sr-only peer" name="arrival" type="radio"/>
+<div class="bg-primary-container p-md border-2 border-on-background/10 peer-checked:border-tertiary peer-checked:shadow-[6px_6px_0px_rgba(186,26,32,0.1)] transition-all steps(5) flex items-center gap-md hover:translate-x-1">
+<div class="w-12 h-12 bg-on-background/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">filter_drama</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm leading-tight">Morning Mist</p>
+<p class="text-xs text-outline font-bold uppercase">8:00 AM</p>
+</div>
+<div class="ml-auto opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-tertiary">verified</span>
+</div>
+</div>
+</label>
+<!-- Option 3 -->
+<label class="group cursor-pointer relative block">
+<input class="sr-only peer" name="arrival" type="radio"/>
+<div class="bg-primary-container p-md border-2 border-on-background/10 peer-checked:border-tertiary peer-checked:shadow-[6px_6px_0px_rgba(186,26,32,0.1)] transition-all steps(5) flex items-center gap-md hover:translate-x-1">
+<div class="w-12 h-12 bg-on-background/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">sunny</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm leading-tight">High Noon</p>
+<p class="text-xs text-outline font-bold uppercase">12:00 PM</p>
+</div>
+<div class="ml-auto opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-tertiary">verified</span>
+</div>
+</div>
+</label>
+<!-- Option 4 -->
+<label class="group cursor-pointer relative block">
+<input class="sr-only peer" name="arrival" type="radio"/>
+<div class="bg-primary-container p-md border-2 border-on-background/10 peer-checked:border-tertiary peer-checked:shadow-[6px_6px_0px_rgba(186,26,32,0.1)] transition-all steps(5) flex items-center gap-md hover:translate-x-1">
+<div class="w-12 h-12 bg-on-background/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">nights_stay</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm leading-tight">Twilight Digest</p>
+<p class="text-xs text-outline font-bold uppercase">8:00 PM</p>
+</div>
+<div class="ml-auto opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-tertiary">verified</span>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Discipline Alerts -->
+<section class="space-y-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary">shield</span>
+<h3 class="font-headline-sm text-headline-sm text-on-background uppercase tracking-widest border-b-2 border-tertiary/20 pb-1">Mastery Alerts</h3>
+</div>
+<div class="bg-surface border border-outline-variant shadow-sm">
+<!-- Toggle Item 1 -->
+<div class="flex items-center justify-between p-lg border-b border-outline-variant/30 hover:bg-surface-container-low transition-colors duration-150">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">workspace_premium</span>
+<div>
+<p class="font-headline-sm text-headline-sm">Mastery Alerts</p>
+<p class="font-body-md text-on-surface-variant">Notification when a new level of skill is attained.</p>
+</div>
+</div>
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only seal-toggle" type="checkbox"/>
+<div class="seal-track relative w-12 h-6 bg-outline-variant transition-colors steps(5) shadow-inner flex items-center px-1">
+<div class="seal-thumb w-4 h-4 bg-primary-container shadow-md transition-transform steps(5) rotate-0"></div>
+</div>
+</label>
+</div>
+<!-- Toggle Item 2 -->
+<div class="flex items-center justify-between p-lg border-b border-outline-variant/30 hover:bg-surface-container-low transition-colors duration-150">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">military_tech</span>
+<div>
+<p class="font-headline-sm text-headline-sm">Daily Streak Whispers</p>
+<p class="font-body-md text-on-surface-variant">Gentle reminders to maintain your continuous discipline.</p>
+</div>
+</div>
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only seal-toggle" type="checkbox"/>
+<div class="seal-track relative w-12 h-6 bg-outline-variant transition-colors steps(5) shadow-inner flex items-center px-1">
+<div class="seal-thumb w-4 h-4 bg-primary-container shadow-md transition-transform steps(5) rotate-0"></div>
+</div>
+</label>
+</div>
+<!-- Toggle Item 3 -->
+<div class="flex items-center justify-between p-lg hover:bg-surface-container-low transition-colors duration-150">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">group</span>
+<div>
+<p class="font-headline-sm text-headline-sm">Dojo Challenges</p>
+<p class="font-body-md text-on-surface-variant">Hear when peers challenge your rank in the scroll.</p>
+</div>
+</div>
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only seal-toggle" type="checkbox"/>
+<div class="seal-track relative w-12 h-6 bg-outline-variant transition-colors steps(5) shadow-inner flex items-center px-1">
+<div class="seal-thumb w-4 h-4 bg-primary-container shadow-md transition-transform steps(5) rotate-0"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- Save Button Section -->
+<div class="flex justify-center pt-lg">
+<button class="relative bg-on-background text-primary-container px-12 py-4 font-headline-sm uppercase tracking-widest shadow-[4px_4px_0px_rgba(186,26,32,0.4)] hover:shadow-[6px_6px_0px_rgba(186,26,32,0.6)] active:translate-y-1 active:translate-x-1 active:shadow-none transition-all duration-150 group">
+<span class="relative z-10">Seal Preferences</span>
+<div class="absolute inset-0 bg-tertiary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface dark:bg-surface-container-highest border-t border-outline-variant shadow-[0_-4px_12px_rgba(93,64,55,0.1)] flex justify-around items-center w-full px-2 py-3">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-low transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-tertiary-container dark:bg-tertiary text-on-tertiary-container dark:text-on-tertiary rounded-xl px-4 py-1 active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-md text-label-md">Scrolls</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-low transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-md text-label-md">Archives</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-low transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for active state on radio options
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const ripples = document.querySelectorAll('.peer-checked\\:shadow-\\[6px_6px_0px_rgba\\(186\\,26\\,32\\,0\\.1\\)\\]');
+                // Additional interaction logic could go here
+            });
+        });
+
+        // Add a subtle paper ripple effect on click
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.className = 'fixed rounded-full bg-tertiary/10 pointer-events-none transform -translate-x-1/2 -translate-y-1/2 animate-ping';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '100px';
+            ripple.style.height = '100px';
+            ripple.style.zIndex = '9999';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+    </script>
+</body></html>

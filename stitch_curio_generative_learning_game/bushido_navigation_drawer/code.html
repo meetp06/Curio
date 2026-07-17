@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Digital Origami - Washi Texture Overlay */
+        .washi-grain::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            pointer-events: none;
+            background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+            z-index: 10;
+        }
+
+        /* 45-degree Paper Fold Detail */
+        .paper-fold {
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 95% 100%, 0 100%);
+        }
+
+        /* Shadowbox depth */
+        .shadowbox-depth {
+            box-shadow: 
+                inset 2px 2px 5px rgba(255, 255, 255, 0.5),
+                inset -2px -2px 5px rgba(93, 64, 55, 0.1),
+                8px 0 12px -2px rgba(93, 64, 55, 0.15);
+        }
+
+        /* Step animation for that stop-motion origami feel */
+        .transition-steps {
+            transition-timing-function: steps(5);
+        }
+        
+        .paper-button-active {
+            transform: translate(2px, 2px);
+            box-shadow: none !important;
+        }
+
+        body {
+            background-color: #fff8f6;
+            overflow: hidden;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#ffdbd0",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#442a22",
+                      "surface-bright": "#fff8f6",
+                      "on-primary-fixed": "#1c1c17",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#c9c6be",
+                      "surface-container-highest": "#ffdbd0",
+                      "on-secondary-fixed": "#000767",
+                      "primary-fixed": "#e5e2da",
+                      "on-background": "#2c160e",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#930010",
+                      "tertiary-fixed": "#ffdad6",
+                      "on-secondary-fixed-variant": "#343d96",
+                      "on-primary-container": "#6f6d66",
+                      "outline-variant": "#c9c6bd",
+                      "on-surface-variant": "#474740",
+                      "secondary-container": "#959efd",
+                      "primary": "#5f5f58",
+                      "secondary-fixed-dim": "#bdc2ff",
+                      "surface": "#fff8f6",
+                      "on-primary-fixed-variant": "#474741",
+                      "inverse-on-surface": "#ffede8",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#fff1ed",
+                      "surface-tint": "#5f5f58",
+                      "on-surface": "#2c160e",
+                      "surface-container-high": "#ffe2da",
+                      "secondary-fixed": "#e0e0ff",
+                      "primary-container": "#f4f1e8",
+                      "error": "#ba1a1a",
+                      "outline": "#78776f",
+                      "tertiary-fixed-dim": "#ffb3ac",
+                      "surface-dim": "#fbd1c4",
+                      "on-tertiary-container": "#cf2c2d",
+                      "on-secondary-container": "#27308a",
+                      "tertiary": "#ba1a20",
+                      "on-primary": "#ffffff",
+                      "background": "#fff8f6",
+                      "secondary": "#4c56af",
+                      "inverse-primary": "#c9c6be",
+                      "tertiary-container": "#ffedeb",
+                      "surface-container": "#ffe9e3",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#410003"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "unit": "4px",
+                      "xl": "48px",
+                      "gutter": "20px",
+                      "margin-mobile": "16px",
+                      "xs": "4px",
+                      "margin-desktop": "64px",
+                      "lg": "24px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Bricolage Grotesque"],
+                      "label-md": ["Bricolage Grotesque"],
+                      "body-md": ["Bricolage Grotesque"],
+                      "headline-md": ["Bricolage Grotesque"],
+                      "display-lg-mobile": ["Bricolage Grotesque"],
+                      "headline-sm": ["Bricolage Grotesque"],
+                      "body-lg": ["Bricolage Grotesque"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background">
+<!-- Top AppBar (Reference from JSON) -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 fixed top-0 left-0 bg-surface border-b border-outline-variant shadow-sm z-40 washi-grain">
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high transition-all active:scale-95 duration-100 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-on-surface">Bushido Paper</h1>
+</div>
+<div class="flex items-center">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas (Dimmed) -->
+<main class="pt-20 px-margin-mobile min-h-screen opacity-40 transition-opacity duration-300">
+<!-- Bento Grid Example in Background -->
+<div class="grid grid-cols-2 gap-md">
+<div class="col-span-2 h-48 rounded-xl bg-surface-container-high washi-grain paper-fold shadow-sm border border-outline-variant p-md flex flex-col justify-end">
+<h2 class="font-headline-sm text-headline-sm-mobile text-primary">Master's Path</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Continue your daily calligraphy training.</p>
+</div>
+<div class="h-32 rounded-xl bg-primary-container washi-grain shadow-sm border border-outline-variant p-md">
+<div class="w-8 h-8 bg-tertiary rounded-full mb-sm"></div>
+<span class="font-label-md text-label-md text-on-primary-container">STREAK: 12</span>
+</div>
+<div class="h-32 rounded-xl bg-secondary-container washi-grain shadow-sm border border-outline-variant p-md">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="military_tech">military_tech</span>
+<p class="font-label-md text-label-md text-on-secondary-container">LEVEL 4</p>
+</div>
+</div>
+<!-- Featured Illustration -->
+<div class="mt-lg rounded-xl overflow-hidden border border-outline-variant shadow-sm aspect-video">
+<img class="w-full h-full object-cover" data-alt="A serene landscape painting in a traditional Japanese ukiyo-e style, featuring a minimalist mountain peak under a soft sepia-toned sky. The image has a visible tactile paper texture, as if painted on ancient washi paper. Subtle layered shadows define the foreground cherry blossom branches, which appear as crisp paper cutouts. The overall lighting is warm, high-key, and follows a disciplined light-mode aesthetic with rich wood-toned borders." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuQAIF6nbZVmZyPTl_l1_ZsCtKcmdvaIo_UdM_6bnr8swZJUAegBJvtWs0t7dexyBoue-tC36m5Z7mjsBcKeb1GiCstRbfz1tGc7C3vfJ87MdbieQ1WjGvygPlgY0CfVhPkUvSxhD2yQn02dRpZ0ZJ7xJFcLVXdLZKl9DxXldxx9tzuI-Iy7psVx9o2zosehsVSUOKA6Vngi7gfxflu5Ph00kCS3TfLmFp6oAnH3C-AQ5mrbqldpHtQy9JiVm9tpLV5Azn2l2rkzLD"/>
+</div>
+</main>
+<!-- Navigation Drawer Overlay (Active State) -->
+<div class="fixed inset-0 z-50 flex pointer-events-none">
+<!-- Scrim -->
+<div class="absolute inset-0 bg-black/20 backdrop-blur-[1px] pointer-events-auto cursor-pointer" onclick="closeMenu()"></div>
+<!-- Drawer Body -->
+<aside class="fixed inset-y-0 left-0 z-50 flex flex-col p-md h-full w-80 bg-surface-container shadow-[8px_0_12px_-2px_rgba(93,64,55,0.15)] border-r border-outline-variant washi-grain pointer-events-auto transition-transform duration-300 transition-steps" id="drawer">
+<!-- Brand Logo Header -->
+<div class="mb-xl pt-lg">
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tighter">
+                    Bushido
+                </div>
+<div class="h-1 w-12 bg-tertiary mt-xs"></div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-sm">
+<!-- Daily Dojo (Active) -->
+<a class="flex items-center gap-md p-md rounded-lg bg-primary-container text-on-primary-container font-bold shadow-sm translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="font-body-md text-body-md">Daily Dojo</span>
+</a>
+<!-- Archives -->
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined text-primary opacity-70 group-hover:opacity-100" data-icon="history">history</span>
+<span class="font-body-md text-body-md">Archives</span>
+</a>
+<!-- My Collection -->
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined text-primary opacity-70 group-hover:opacity-100" data-icon="collections_bookmark">collections_bookmark</span>
+<span class="font-body-md text-body-md">My Collection</span>
+</a>
+<!-- Leaderboard -->
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined text-primary opacity-70 group-hover:opacity-100" data-icon="leaderboard">leaderboard</span>
+<span class="font-body-md text-body-md">Leaderboard</span>
+</a>
+<div class="my-md border-t border-outline-variant"></div>
+<!-- App Preferences -->
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined text-primary opacity-70 group-hover:opacity-100" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">App Preferences</span>
+</a>
+</nav>
+<!-- Bottom Profile Quick-link -->
+<div class="mt-auto p-md bg-surface-container-low rounded-xl border border-outline-variant flex items-center gap-md shadow-sm">
+<div class="w-10 h-10 rounded-full bg-surface-dim flex items-center justify-center border border-outline shadow-inner">
+<span class="material-symbols-outlined text-primary" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Ronin_Zero</p>
+<p class="text-[10px] uppercase tracking-widest text-primary font-bold">First Disciple</p>
+</div>
+<button class="ml-auto material-symbols-outlined text-on-surface-variant" data-icon="logout">logout</button>
+</div>
+</aside>
+</div>
+<!-- Floating Action Button (FAB) - Hidden during drawer open ideally, but kept here for UI demo -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-tertiary text-on-tertiary rounded-xl shadow-[4px_4px_0px_#410003] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center justify-center z-30">
+<span class="material-symbols-outlined" data-icon="edit" style="font-variation-settings: 'FILL' 1;">edit</span>
+</button>
+<script>
+        // Simple micro-interaction for the menu
+        function closeMenu() {
+            const drawer = document.getElementById('drawer');
+            const scrim = drawer.parentElement.querySelector('.absolute');
+            const main = document.querySelector('main');
+            
+            drawer.style.transform = 'translateX(-100%)';
+            scrim.style.opacity = '0';
+            scrim.style.pointerEvents = 'none';
+            main.style.opacity = '1';
+        }
+
+        // Handle Active states for buttons
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mousedown', () => el.classList.add('paper-button-active'));
+            el.addEventListener('mouseup', () => el.classList.remove('paper-button-active'));
+            el.addEventListener('mouseleave', () => el.classList.remove('paper-button-active'));
+        });
+    </script>
+</body></html>

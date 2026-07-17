@@ -1,5 +1,4 @@
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import {
   BricolageGrotesque_400Regular,
@@ -8,18 +7,8 @@ import {
   BricolageGrotesque_800ExtraBold,
   useFonts,
 } from '@expo-google-fonts/bricolage-grotesque';
-import type { PublicRung } from './src/api';
 import { colors } from './src/theme';
-import PromptScreen from './src/screens/PromptScreen';
-import PlayScreen from './src/screens/PlayScreen';
-import ResultScreen from './src/screens/ResultScreen';
-
-const TIER_COUNT = 15; // matches backend curio/config.py
-
-type Screen =
-  | { name: 'prompt' }
-  | { name: 'play'; runId: string; firstRung: PublicRung }
-  | { name: 'result'; runId: string };
+import Navigation from './src/Navigation';
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -28,7 +17,6 @@ export default function App() {
     BricolageGrotesque_700Bold,
     BricolageGrotesque_800ExtraBold,
   });
-  const [screen, setScreen] = useState<Screen>({ name: 'prompt' });
 
   if (!fontsLoaded) {
     return (
@@ -41,22 +29,7 @@ export default function App() {
   return (
     <>
       <StatusBar style="dark" />
-      {screen.name === 'prompt' && (
-        <PromptScreen
-          onStarted={(runId, firstRung) => setScreen({ name: 'play', runId, firstRung })}
-        />
-      )}
-      {screen.name === 'play' && (
-        <PlayScreen
-          runId={screen.runId}
-          firstRung={screen.firstRung}
-          tierCount={TIER_COUNT}
-          onFinished={() => setScreen({ name: 'result', runId: screen.runId })}
-        />
-      )}
-      {screen.name === 'result' && (
-        <ResultScreen runId={screen.runId} onRestart={() => setScreen({ name: 'prompt' })} />
-      )}
+      <Navigation />
     </>
   );
 }

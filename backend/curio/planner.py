@@ -26,6 +26,16 @@ Do not pad the ladder with restatements of the same idea at different
 verbosity. If the topic genuinely has less depth than {tier_count} tiers,
 still produce {tier_count} by widening scope to adjacent material a candidate
 on this topic would be expected to know.
+
+Critical trap to avoid: when a topic breaks into several parallel parts (for
+example WACC breaks into cost of debt, cost of preferred, cost of equity), do
+NOT list each part as its own tier. Parallel parts are roughly equal
+difficulty, so listing them makes a flat middle that is not a climb — one part
+is not harder than the next, it is just different. Instead ladder by DEPTH of
+mastery over the whole topic: recall a single component, then compute one,
+then combine components, then handle the cases where the standard method
+breaks, then the expert judgment calls and cross-checks. Order by how hard the
+cognitive task is, never by enumerating the topic's pieces.
 """
 
 

@@ -2,7 +2,6 @@ import os
 import uuid
 from contextlib import asynccontextmanager
 
-import anthropic
 from fastapi import Cookie, FastAPI, HTTPException, Response
 from pydantic import BaseModel
 from qdrant_client import QdrantClient
@@ -13,6 +12,7 @@ from curio.library import Library, QdrantStore
 from curio.materializer import materialize
 from curio.models import Rung
 from curio.planner import plan
+from curio.providers import make_client
 from curio.runner import Runner
 
 
@@ -47,7 +47,7 @@ async def lifespan(app: FastAPI):
     on this — it constructs real Postgres/Qdrant/Anthropic clients and reads
     required env vars, none of which exist under test.
     """
-    client = anthropic.Anthropic()
+    client = make_client()  # Groq or Anthropic per LLM_PROVIDER env var
     conn = connect(os.environ["DATABASE_URL"])
     migrate(conn)
 

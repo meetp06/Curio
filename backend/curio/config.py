@@ -1,7 +1,29 @@
+import os
+
 TIER_COUNT = 15
 
-PLANNER_MODEL = "claude-opus-4-8"
-MATERIALIZER_MODEL = "claude-opus-4-8"
+# Provider selection. Default "groq" so the project runs on Groq's free tier out
+# of the box; set LLM_PROVIDER=anthropic to use Claude (paid, higher quality on
+# the difficulty-ranking judgment the planner needs). Switching is env-only —
+# no code change.
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq").lower()
+
+# Per-provider model IDs. The planner and materializer read PLANNER_MODEL /
+# MATERIALIZER_MODEL, which resolve from the active provider below. gpt-oss-120b
+# is Groq's strongest free reasoning model — the best free shot at the
+# monotonicity eval gate.
+_MODELS = {
+    "anthropic": {"planner": "claude-opus-4-8", "materializer": "claude-opus-4-8"},
+    "groq": {"planner": "openai/gpt-oss-120b", "materializer": "openai/gpt-oss-120b"},
+}
+if LLM_PROVIDER not in _MODELS:
+    raise ValueError(f"LLM_PROVIDER must be one of {sorted(_MODELS)}, got {LLM_PROVIDER!r}")
+
+PLANNER_MODEL = _MODELS[LLM_PROVIDER]["planner"]
+MATERIALIZER_MODEL = _MODELS[LLM_PROVIDER]["materializer"]
+
+# Groq's OpenAI-compatible endpoint. Only used when LLM_PROVIDER == "groq".
+GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 
 MAX_TOKENS = 16000
 

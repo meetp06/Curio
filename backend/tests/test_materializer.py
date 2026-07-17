@@ -1,5 +1,6 @@
 import pytest
 
+from curio.config import MATERIALIZER_MODEL
 from curio.errors import MaterializeFailed
 from curio.materializer import materialize
 from curio.models import LadderSpec, Rung, Tier
@@ -33,7 +34,7 @@ def test_materialize_returns_rung():
 def test_materialize_uses_the_configured_model():
     client = FakeClient([FakeResponse(parsed_output=_rung())])
     materialize(_spec(), 7, client=client)
-    assert client.messages.calls[0]["model"] == "claude-opus-4-8"
+    assert client.messages.calls[0]["model"] == MATERIALIZER_MODEL
 
 
 def test_materialize_sends_full_spec_so_model_can_see_neighbouring_tiers():

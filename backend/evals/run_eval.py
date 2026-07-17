@@ -1,16 +1,16 @@
 """Generate ladders for every seed topic and write them to JSONL for grading.
 
 Usage: python -m evals.run_eval
-Cost: ~20 Opus plan calls + 60 Sonnet materialize calls. A few dollars.
+Provider follows LLM_PROVIDER (default "groq", free). ~20 plan + 60 materialize
+calls. Free on Groq's tier; a few dollars on Anthropic.
 """
 import json
 import pathlib
 import time
 
-import anthropic
-
 from curio.materializer import materialize
 from curio.planner import plan
+from curio.providers import make_client
 from evals.seed_topics import SEED_TOPICS
 
 OUT = pathlib.Path(__file__).parent / "out"
@@ -21,7 +21,7 @@ SAMPLE_TIERS = [3, 8, 14]
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    client = anthropic.Anthropic()
+    client = make_client()  # Groq or Anthropic per LLM_PROVIDER
     path = OUT / "ladders.jsonl"
 
     with path.open("w") as f:

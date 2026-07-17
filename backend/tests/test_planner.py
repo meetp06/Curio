@@ -1,5 +1,6 @@
 import pytest
 
+from curio.config import PLANNER_MODEL
 from curio.errors import PlanFailed, TopicRefused
 from curio.models import LadderSpec, Tier
 from curio.planner import plan
@@ -20,11 +21,13 @@ def test_plan_returns_spec_from_model():
     assert len(result.tiers) == 15
 
 
-def test_plan_uses_opus_and_adaptive_thinking():
+def test_plan_uses_configured_model_and_adaptive_thinking():
     client = FakeClient([FakeResponse(parsed_output=_spec())])
     plan("DCF modeling", client=client)
     call = client.messages.calls[0]
-    assert call["model"] == "claude-opus-4-8"
+    assert call["model"] == PLANNER_MODEL
+    # The planner always sends adaptive thinking; the Groq client ignores it,
+    # the Anthropic client honors it. Either way the planner's contract holds.
     assert call["thinking"] == {"type": "adaptive"}
     assert call["output_format"] is LadderSpec
 

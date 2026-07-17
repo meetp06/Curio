@@ -1,10 +1,15 @@
-"""Generate ladders for every seed topic and write them to JSONL for grading.
+"""Generate ladders for the seed topics and write them to JSONL for grading.
 
 Usage: python -m evals.run_eval
 Provider follows LLM_PROVIDER (default "groq", free). ~20 plan + 60 materialize
-calls. Free on Groq's tier; a few dollars on Anthropic.
+calls. Free on Groq's tier (but slow — the 8000 TPM free limit rate-limits the
+batch), a few dollars on Anthropic.
+
+Env knobs:
+  EVAL_MAX_TOPICS=5   grade a fast sample instead of all 20 (free tier is slow)
 """
 import json
+import os
 import pathlib
 import time
 
@@ -24,8 +29,12 @@ def main() -> None:
     client = make_client()  # Groq or Anthropic per LLM_PROVIDER
     path = OUT / "ladders.jsonl"
 
+    limit = int(os.getenv("EVAL_MAX_TOPICS", "0")) or len(SEED_TOPICS)
+    topics = SEED_TOPICS[:limit]
+    print(f"generating {len(topics)} of {len(SEED_TOPICS)} topics\n")
+
     with path.open("w") as f:
-        for topic in SEED_TOPICS:
+        for topic in topics:
             print(f"planning: {topic}")
             started = time.monotonic()
             try:
@@ -49,6 +58,7 @@ def main() -> None:
                 "spec": spec.model_dump(),
                 "rungs": rungs,
             }) + "\n")
+            f.flush()  # durable per topic — a rate-limit death loses nothing
             print(f"  ok ({plan_seconds:.1f}s to plan)")
 
     print(f"\nwrote {path}")
